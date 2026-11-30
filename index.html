@@ -2,52 +2,123 @@
 <html lang="en">
 <head>
 <meta charset="utf-8">
-<meta name="viewport" content="width=device-width,initial-scale=1">
-<meta name="theme-color" content="#040705">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="theme-color" content="#fff8f0">
 <meta name="description" content="Mahavir Kumar — student, developer, and builder. Exploring DSA and development.">
 <title>Mahavir Kumar — Developer in Progress</title>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Cinzel:wght@600;700;800&family=DM+Mono:wght@400;500&family=Manrope:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Cinzel:wght@600;700;800&family=DM+Mono:wght@400;500&family=Fredoka:wght@500;600;700&family=Manrope:wght@400;500;600;700;800&display=swap" rel="stylesheet">
 <link rel="preload" href="loki-arc.mp4" as="video" type="video/mp4">
 <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/gsap.min.js"></script>
 <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/ScrollTrigger.min.js"></script>
+
+<!-- Baked CMS State (auto-updated when you click "Download Updated index.html") -->
+<script id="bakedCmsState"></script>
+
 <style>
+/* ============================================================================
+   1. DESIGN TOKENS & 4 THEMES (POOKIE DEFAULT + LOKI + ANAKIN + BUTCHER)
+   ============================================================================ */
 :root {
-  --bg: #040705; --panel: rgba(11, 17, 13, 0.78); --panel2: rgba(16, 25, 19, 0.88);
-  --text: #f1f5ee; --muted: #9da99e; --line: rgba(183, 227, 107, 0.25);
-  --accent: #b7e36b; --accent2: #d8b86a; --stage-tint: #38bdf8;
-  --glow: rgba(183, 227, 107, 0.22); --radius: 22px; --max: 1180px;
-  --shadow: 0 24px 90px rgba(0, 0, 0, 0.65);
-}
-body[data-theme="loki"] {
-  --bg: #040705; --panel: rgba(11, 17, 13, 0.78); --panel2: rgba(16, 25, 19, 0.88);
-  --text: #f1f5ee; --muted: #9da99e; --line: rgba(183, 227, 107, 0.25);
-  --accent: #b7e36b; --accent2: #d8b86a; --glow: rgba(183, 227, 107, 0.22);
-}
-body[data-theme="anakin"] {
-  --bg: #06060c; --panel: rgba(12, 11, 22, 0.8); --panel2: rgba(18, 15, 30, 0.9);
-  --text: #f2f1f8; --muted: #a29fb5; --line: rgba(255, 59, 70, 0.28);
-  --accent: #ff3b46; --accent2: #4aa8ff; --glow: rgba(255, 40, 60, 0.24);
-  --stage-bg: #05050b; --bar-grad: linear-gradient(90deg, #4aa8ff, #8b5cf6, #ff3b46);
-}
-body[data-theme="butcher"] {
-  --bg: #070708; --panel: rgba(16, 14, 16, 0.82); --panel2: rgba(24, 20, 22, 0.9);
-  --text: #f6f2ec; --muted: #a8a19c; --line: rgba(255, 46, 31, 0.28);
-  --accent: #ff2e1f; --accent2: #e8c46a; --glow: rgba(255, 46, 31, 0.24);
-  --stage-bg: #060506; --bar-grad: linear-gradient(90deg, #2f6bff, #e8c46a, #ff2e1f);
+  --bg: #fff8f0;
+  --panel: rgba(255, 252, 248, 0.84);
+  --panel2: rgba(255, 240, 245, 0.92);
+  --text: #4a2c3a;
+  --muted: #8a6573;
+  --line: rgba(244, 143, 177, 0.38);
+  --accent: #f06292;
+  --accent2: #b39ddb;
+  --stage-tint: #ff9ebb;
+  --glow: rgba(244, 143, 177, 0.32);
+  --stage-bg: #fff8f0;
+  --bar-grad: linear-gradient(90deg, #ff9ebb, #c5a3ff, #ffd180);
+  --radius: 22px;
+  --max: 1180px;
+  --shadow: 0 20px 60px rgba(93, 58, 70, 0.14);
 }
 
+body[data-theme="pookie"] {
+  --bg: #fff8f0;
+  --panel: rgba(255, 252, 248, 0.84);
+  --panel2: rgba(255, 240, 245, 0.92);
+  --text: #4a2c3a;
+  --muted: #8a6573;
+  --line: rgba(244, 143, 177, 0.38);
+  --accent: #f06292;
+  --accent2: #b39ddb;
+  --glow: rgba(244, 143, 177, 0.32);
+  --stage-bg: #fff8f0;
+  --bar-grad: linear-gradient(90deg, #ff9ebb, #c5a3ff, #ffd180);
+  --shadow: 0 20px 60px rgba(93, 58, 70, 0.14);
+  --tva: #f06292;
+}
+
+body[data-theme="loki"] {
+  --bg: #040705;
+  --panel: rgba(11, 17, 13, 0.78);
+  --panel2: rgba(16, 25, 19, 0.88);
+  --text: #f1f5ee;
+  --muted: #9da99e;
+  --line: rgba(183, 227, 107, 0.25);
+  --accent: #b7e36b;
+  --accent2: #d8b86a;
+  --glow: rgba(183, 227, 107, 0.22);
+  --stage-bg: #030604;
+  --bar-grad: linear-gradient(90deg, #38bdf8, #f97316, #b7e36b);
+  --shadow: 0 24px 90px rgba(0, 0, 0, 0.65);
+  --tva: #f97316;
+}
+
+body[data-theme="anakin"] {
+  --bg: #06060c;
+  --panel: rgba(12, 11, 22, 0.8);
+  --panel2: rgba(18, 15, 30, 0.9);
+  --text: #f2f1f8;
+  --muted: #a29fb5;
+  --line: rgba(255, 59, 70, 0.28);
+  --accent: #ff3b46;
+  --accent2: #4aa8ff;
+  --glow: rgba(255, 40, 60, 0.24);
+  --stage-bg: #05050b;
+  --bar-grad: linear-gradient(90deg, #4aa8ff, #8b5cf6, #ff3b46);
+  --shadow: 0 24px 90px rgba(0, 0, 0, 0.65);
+  --tva: #ff3b46;
+}
+
+body[data-theme="butcher"] {
+  --bg: #070708;
+  --panel: rgba(16, 14, 16, 0.82);
+  --panel2: rgba(24, 20, 22, 0.9);
+  --text: #f6f2ec;
+  --muted: #a8a19c;
+  --line: rgba(255, 46, 31, 0.28);
+  --accent: #ff2e1f;
+  --accent2: #e8c46a;
+  --glow: rgba(255, 46, 31, 0.24);
+  --stage-bg: #060506;
+  --bar-grad: linear-gradient(90deg, #2f6bff, #e8c46a, #ff2e1f);
+  --shadow: 0 24px 90px rgba(0, 0, 0, 0.65);
+  --tva: #ff2e1f;
+}
+
+/* ============================================================================
+   2. LOOM LOADER (ADAPTS TO POOKIE CREAM & DARK THEMES)
+   ============================================================================ */
 #loom-loader {
   position: fixed; inset: 0; z-index: 99999;
   background: #030604; display: flex; flex-direction: column;
   align-items: center; justify-content: center;
   color: var(--accent); font-family: 'DM Mono', monospace;
-  overflow: hidden;
+  overflow: hidden; transition: background 0.3s ease;
+}
+body[data-theme="pookie"] #loom-loader {
+  background: radial-gradient(circle at 30% 25%, #ffe6ef 0%, #fff8f0 55%, #f3e8ff 100%);
+  color: #e94b86;
 }
 .loom-core {
   width: 140px; height: 140px; border-radius: 50%;
-  border: 2px solid var(--accent);
+  border: 2.5px solid var(--accent);
   box-shadow: 0 0 35px var(--glow), inset 0 0 35px var(--glow);
   animation: loom-spin 2.5s linear infinite, loom-pulse 1.2s ease-in-out infinite alternate;
   position: relative; margin-bottom: 28px;
@@ -57,77 +128,324 @@ body[data-theme="butcher"] {
   border: 1.5px dashed var(--accent); animation: loom-spin 3.5s linear infinite reverse;
 }
 .loom-core::after {
-  inset: -36px; border: 1px solid color-mix(in srgb, var(--accent) 30%, transparent);
+  inset: -36px; border: 1px solid color-mix(in srgb, var(--accent) 40%, transparent);
   animation: loom-spin 5.5s linear infinite;
 }
-.loom-text { font-size: 13px; font-weight: 600; letter-spacing: 3px; text-shadow: 0 0 12px var(--glow); }
+.loom-text { font-size: 13px; font-weight: 700; letter-spacing: 3px; text-shadow: 0 0 12px var(--glow); text-align: center; padding: 0 16px; }
 .loom-blast { animation: loom-explode 1.3s cubic-bezier(0.1, 1, 0.1, 1) forwards; }
 
 @keyframes loom-spin { 100% { transform: rotate(360deg); } }
 @keyframes loom-pulse { 100% { transform: scale(1.05); } }
 @keyframes loom-explode {
   0% { transform: scale(1); filter: brightness(1); opacity: 1; }
-  35% { transform: scale(0.9); filter: brightness(2.5); opacity: 1; }
-  75% { transform: scale(60); filter: brightness(15); background: var(--accent); opacity: 1; }
+  35% { transform: scale(0.9); filter: brightness(2.2); opacity: 1; }
+  75% { transform: scale(60); filter: brightness(8); background: var(--accent); opacity: 1; }
   100% { transform: scale(120); opacity: 0; visibility: hidden; }
 }
 @keyframes spin { to { transform: rotate(360deg); } }
 @keyframes float { 0%, 100% { transform: translateY(0) rotate(-3deg); } 50% { transform: translateY(-13px) rotate(-1deg); } }
 
+/* ============================================================================
+   3. BASE STYLES & LAYOUT
+   ============================================================================ */
 * { box-sizing: border-box; }
 html { scroll-behavior: auto; scroll-padding-top: 90px; }
 body { margin: 0; background: var(--bg); color: var(--text); font-family: Manrope, system-ui, sans-serif; line-height: 1.6; overflow-x: hidden; transition: background .45s, color .3s; }
 a { color: inherit; text-decoration: none; }
 button, input, textarea, select { font: inherit; }
 button { cursor: pointer; }
-::selection { background: var(--accent); color: #101010; }
+::selection { background: var(--accent); color: #fff; }
 .wrap { width: min(var(--max), calc(100% - 44px)); margin: auto; position: relative; z-index: 5; }
 .mono, .eyebrow, .navlinks, .tag, .small-label { font-family: 'DM Mono', monospace; letter-spacing: .045em; }
-.eyebrow { font-size: 11px; text-transform: uppercase; color: var(--accent); display: flex; gap: 10px; align-items: center; }
-.eyebrow:before { content: ""; width: 22px; height: 1px; background: var(--accent); }
+.eyebrow { font-size: 11px; text-transform: uppercase; color: var(--accent); display: flex; gap: 10px; align-items: center; font-weight: 600; }
+.eyebrow:before { content: ""; width: 22px; height: 1.5px; background: var(--accent); }
 .muted { color: var(--muted); }
 .section { padding: 118px 0; position: relative; z-index: 4; }
-.section-head { display: flex; align-items: end; justify-content: space-between; gap: 28px; margin-bottom: 42px; }
+.section-head { display: flex; align-items: end; justify-content: space-between; gap: 28px; margin-bottom: 42px; flex-wrap: wrap; }
 .section-head h2 { font-size: clamp(32px, 5vw, 56px); letter-spacing: -.065em; line-height: 1.05; margin: 14px 0 0; }
-.section-head p { max-width: 390px; margin: 0; color: var(--muted); font-size: 14px; }
+.section-head p { max-width: 410px; margin: 0; color: var(--muted); font-size: 14px; }
 .pill { display: inline-flex; align-items: center; gap: 9px; border: 1px solid var(--line); border-radius: 99px; padding: 8px 13px; color: var(--muted); font: 11px 'DM Mono', monospace; text-transform: uppercase; background: rgba(10, 15, 12, 0.72); backdrop-filter: blur(10px); }
 .dot { width: 7px; height: 7px; border-radius: 50%; background: var(--accent); box-shadow: 0 0 14px var(--accent); }
 
-/* Cinema Stage */
-.cinema-stage { position: fixed; inset: 0; z-index: 0; pointer-events: none; overflow: hidden; background: var(--stage-bg, #030604); transition: background .5s ease; transform: translateZ(0); }
+/* ============================================================================
+   4. CINEMA STAGE & ANIMATED BACKGROUNDS
+   ============================================================================ */
+.cinema-stage { position: fixed; inset: 0; z-index: 0; pointer-events: none; overflow: hidden; background: var(--stage-bg, #fff8f0); transition: background .5s ease; transform: translateZ(0); }
+
+/* Pookie animated pastel drifting blobs wash */
+body[data-theme="pookie"] #bgVideo { opacity: 0 !important; pointer-events: none; }
+body[data-theme="pookie"] .cinema-color-wash {
+  background:
+    radial-gradient(circle at 12% 18%, rgba(255, 182, 206, 0.55) 0%, transparent 42%),
+    radial-gradient(circle at 88% 15%, rgba(209, 196, 233, 0.55) 0%, transparent 44%),
+    radial-gradient(circle at 18% 85%, rgba(255, 224, 178, 0.52) 0%, transparent 45%),
+    radial-gradient(circle at 85% 82%, rgba(248, 187, 208, 0.55) 0%, transparent 44%),
+    linear-gradient(180deg, rgba(255, 248, 240, 0.6) 0%, rgba(255, 243, 247, 0.55) 50%, rgba(255, 248, 240, 0.75) 100%);
+  animation: pookieBgShift 14s ease-in-out infinite alternate;
+}
+body[data-theme="pookie"] .cinema-stage::before {
+  content: ""; position: absolute; inset: 0; z-index: 1; opacity: 0.35;
+  background-image: radial-gradient(rgba(240, 98, 146, 0.16) 1.2px, transparent 1.2px);
+  background-size: 26px 26px;
+}
+@keyframes pookieBgShift {
+  0% { transform: scale(1) translate(0, 0); filter: hue-rotate(0deg); }
+  50% { transform: scale(1.06) translate(12px, -10px); filter: hue-rotate(6deg); }
+  100% { transform: scale(1.03) translate(-10px, 12px); filter: hue-rotate(-5deg); }
+}
+
 body[data-theme="anakin"] .cinema-color-wash { background: radial-gradient(ellipse at 18% 40%, rgba(74, 168, 255, 0.20), transparent 50%), radial-gradient(ellipse at 82% 60%, rgba(255, 40, 60, 0.22), transparent 50%), radial-gradient(ellipse at 50% 50%, transparent 35%, rgba(5, 5, 11, 0.9) 100%), linear-gradient(180deg, rgba(5,5,11,0.55) 0%, rgba(5,5,11,0.25) 50%, rgba(5,5,11,0.88) 100%); }
 body[data-theme="butcher"] .cinema-color-wash { background: radial-gradient(ellipse at 72% 20%, rgba(255, 46, 31, 0.18), transparent 45%), radial-gradient(ellipse at 20% 85%, rgba(47, 107, 255, 0.12), transparent 50%), radial-gradient(ellipse at 50% 50%, transparent 35%, rgba(6, 5, 6, 0.92) 100%), linear-gradient(180deg, rgba(6,5,6,0.55) 0%, rgba(6,5,6,0.25) 50%, rgba(6,5,6,0.88) 100%); }
 body[data-theme="butcher"] .cinema-stage::after { content: ""; position: absolute; inset: 0; z-index: 3; background: repeating-linear-gradient(180deg, rgba(255,255,255,0.025) 0 1px, transparent 1px 3px); mix-blend-mode: overlay; }
 
-/* FIXED: GIFs ARE ALWAYS VISIBLE ON EVERY THEME, VIDEO OVERLAYS ARE PERMANENTLY HIDDEN */
 .theme-media-video { display: none !important; width: 0 !important; height: 0 !important; }
-.theme-media-img { display: block !important; width: 100%; height: 100%; object-fit: cover; object-position: center; filter: contrast(1.08) saturate(1.15); }
+.theme-media-img { display: block !important; width: 100%; height: 100%; object-fit: cover; object-position: center; filter: contrast(1.06) saturate(1.12); }
 
 #bgVideo { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; opacity: 0.44; filter: contrast(1.12) saturate(1.18) brightness(0.78); will-change: opacity; transform: translateZ(0); transition: opacity .4s ease; }
 body.cinema-playing #bgVideo { opacity: 0.68; filter: contrast(1.15) saturate(1.25) brightness(0.92); }
 .cinema-color-wash { position: absolute; inset: 0; background: radial-gradient(ellipse at 70% 35%, color-mix(in srgb, var(--stage-tint) 22%, transparent), transparent 55%), radial-gradient(ellipse at 50% 50%, transparent 35%, rgba(3, 6, 4, 0.88) 100%), linear-gradient(180deg, rgba(4,7,5,0.55) 0%, rgba(4,7,5,0.28) 50%, rgba(4,7,5,0.85) 100%); }
-#timelineSpineCanvas { position: absolute; inset: 0; width: 100%; height: 100%; z-index: 2; opacity: 0.85; transform: translateZ(0); }
+#timelineSpineCanvas { position: absolute; inset: 0; width: 100%; height: 100%; z-index: 2; opacity: 0.9; transform: translateZ(0); }
 
-/* Navbar */
+/* ============================================================================
+   5. CUTE ANIMATED POOKIE STICKERS LAYER (VISIBLE ONLY IN POOKIE MODE)
+   ============================================================================ */
+#pookieStickersLayer {
+  position: fixed; inset: 0; z-index: 3; pointer-events: none; overflow: hidden;
+  display: none;
+}
+body[data-theme="pookie"] #pookieStickersLayer { display: block; }
+
+.pk-sticker {
+  position: absolute;
+  filter: drop-shadow(0 5px 10px rgba(93, 58, 70, 0.14));
+  will-change: transform;
+}
+.pk-float { animation: pookie-float 6.2s ease-in-out infinite; }
+.pk-wiggle { animation: pookie-wiggle 4.8s ease-in-out infinite; }
+.pk-flutter { animation: pookie-flutter 3.8s ease-in-out infinite; }
+.pk-twinkle { animation: pookie-twinkle 3.2s ease-in-out infinite; }
+.pk-sway { animation: pookie-sway 5.5s ease-in-out infinite; transform-origin: bottom center; }
+
+@keyframes pookie-float {
+  0%, 100% { transform: translateY(0) rotate(0deg); }
+  50% { transform: translateY(-12px) rotate(3deg); }
+}
+@keyframes pookie-wiggle {
+  0%, 100% { transform: rotate(-6deg) scale(1); }
+  50% { transform: rotate(7deg) scale(1.06); }
+}
+@keyframes pookie-flutter {
+  0%, 100% { transform: translate(0, 0) rotate(-4deg) scaleX(1); }
+  25% { transform: translate(6px, -10px) rotate(4deg) scaleX(0.84); }
+  50% { transform: translate(-4px, -16px) rotate(-3deg) scaleX(1.04); }
+  75% { transform: translate(-8px, -6px) rotate(5deg) scaleX(0.86); }
+}
+@keyframes pookie-twinkle {
+  0%, 100% { transform: scale(0.88) rotate(0deg); opacity: 0.72; }
+  50% { transform: scale(1.18) rotate(14deg); opacity: 1; }
+}
+@keyframes pookie-sway {
+  0%, 100% { transform: rotate(-5deg); }
+  50% { transform: rotate(5deg); }
+}
+
+@media (max-width: 900px) {
+  .pk-sticker.edge-desktop { opacity: 0.45; transform: scale(0.75); }
+}
+@media (max-width: 640px) {
+  .pk-sticker.edge-desktop { display: none; }
+}
+
+/* ============================================================================
+   6. NAVBAR & FLOATING POOKIE BOW ABOVE PROJECTS LINK
+   ============================================================================ */
 .nav-shell { position: fixed; z-index: 60; top: 14px; left: 0; right: 0; pointer-events: none; }
-.nav { pointer-events: auto; width: min(1220px, calc(100% - 28px)); margin: auto; border: 1px solid rgba(255, 255, 255, 0.1); background: rgba(8, 12, 10, 0.82); backdrop-filter: blur(20px); border-radius: 16px; padding: 10px 15px; display: flex; align-items: center; justify-content: space-between; gap: 16px; box-shadow: 0 12px 50px rgba(0,0,0,.55); }
+.nav { pointer-events: auto; width: min(1220px, calc(100% - 28px)); margin: auto; border: 1px solid rgba(255, 255, 255, 0.1); background: rgba(8, 12, 10, 0.82); backdrop-filter: blur(20px); border-radius: 18px; padding: 10px 15px; display: flex; align-items: center; justify-content: space-between; gap: 16px; box-shadow: 0 12px 50px rgba(0,0,0,.55); transition: background .35s, border-color .35s, box-shadow .35s; }
 .brand { display: flex; align-items: center; gap: 10px; font-size: 13px; font-weight: 800; letter-spacing: -.04em; white-space: nowrap; }
-.brand-mark { display: grid; place-items: center; width: 31px; height: 31px; border-radius: 10px; background: var(--accent); color: #111; font-size: 12px; font-weight: 900; }
-.navlinks { display: flex; gap: 26px; font-size: 11px; text-transform: uppercase; color: var(--muted); }
-.navlinks a { transition: color .2s, text-shadow .2s; position: relative; }
+.brand-mark { display: grid; place-items: center; width: 34px; height: 34px; border-radius: 11px; background: var(--accent); color: #111; font-size: 12px; font-weight: 900; overflow: hidden; border: 1.5px solid var(--accent); flex-shrink: 0; }
+.navlinks { display: flex; gap: 26px; font-size: 11px; text-transform: uppercase; color: var(--muted); align-items: center; }
+.navlinks a { transition: color .2s, text-shadow .2s; position: relative; padding: 4px 0; }
 .navlinks a:hover, .navlinks a.active { color: var(--accent); text-shadow: 0 0 12px var(--glow); }
+
+/* Cute animated pink SVG bow above Projects link (shown only in Pookie mode) */
+.nav-projects-bow {
+  display: none;
+  position: absolute;
+  top: -13px;
+  left: 50%;
+  transform: translateX(-50%);
+  width: 22px;
+  height: 15px;
+  pointer-events: none;
+  animation: pookie-wiggle 3.4s ease-in-out infinite;
+}
+body[data-theme="pookie"] .nav-projects-bow { display: block; }
+body[data-theme="pookie"] .nav-projects-link {
+  color: #4a2c3a;
+  font-weight: 700;
+  border-bottom: 2px dashed var(--accent);
+}
+
 .nav-right { display: flex; align-items: center; gap: 8px; }
-.nav-ctrl-btn { display: inline-flex; align-items: center; gap: 6px; border: 1px solid var(--line); background: rgba(18, 28, 21, 0.92); color: var(--text); border-radius: 10px; padding: 8px 12px; font: 600 10px 'DM Mono', monospace; text-transform: uppercase; transition: .2s; white-space: nowrap; }
+.nav-ctrl-btn { display: inline-flex; align-items: center; gap: 6px; border: 1px solid var(--line); background: rgba(18, 28, 21, 0.92); color: var(--text); border-radius: 12px; padding: 8px 12px; font: 600 10px 'DM Mono', monospace; text-transform: uppercase; transition: .2s; white-space: nowrap; }
 .nav-ctrl-btn:hover { border-color: var(--accent); transform: translateY(-1px); }
 .nav-ctrl-btn.primary-play { background: var(--accent); color: #0b100d; border-color: var(--accent); font-weight: 800; box-shadow: 0 0 20px var(--glow); }
 .nav-ctrl-btn.playing { background: var(--accent2); border-color: var(--accent2); color: #0b100d; }
 .nav-ctrl-btn.audio-active { border-color: var(--accent); color: var(--accent); background: color-mix(in srgb, var(--accent) 14%, transparent); box-shadow: 0 0 15px var(--glow); }
-.theme-select { background: #101512; color: var(--text); border: 1px solid rgba(255,255,255,0.14); border-radius: 10px; padding: 8px 11px; font-size: 11px; max-width: 155px; }
-.menu-btn { display: none; background: transparent; border: 1px solid var(--line); color: var(--text); border-radius: 9px; padding: 8px 10px; }
+.theme-select { background: #101512; color: var(--text); border: 1px solid rgba(255,255,255,0.14); border-radius: 12px; padding: 8px 11px; font-size: 11px; max-width: 165px; }
+.menu-btn { display: none; background: transparent; border: 1px solid var(--line); color: var(--text); border-radius: 10px; padding: 8px 10px; }
 
-/* HUD */
-.arc-hud { position: fixed; left: 20px; bottom: 20px; z-index: 55; width: 315px; background: rgba(8, 13, 10, 0.88); backdrop-filter: blur(20px); border: 1px solid var(--line); border-radius: 18px; padding: 14px 16px; box-shadow: var(--shadow), 0 0 40px rgba(0,0,0,0.6); font-family: 'DM Mono', monospace; }
-.arc-hud-head { display: flex; justify-content: space-between; align-items: center; font-size: 9.5px; color: var(--accent); text-transform: uppercase; margin-bottom: 4px; }
+/* ============================================================================
+   7. POOKIE LIGHT-MODE OVERRIDES (HIGH CONTRAST & COHESIVE PASTEL GLASS)
+   ============================================================================ */
+body[data-theme="pookie"] .nav {
+  background: rgba(255, 255, 255, 0.78);
+  border: 1.5px solid rgba(244, 143, 177, 0.45);
+  box-shadow: 0 10px 32px rgba(93, 58, 70, 0.12), inset 0 1px 0 rgba(255, 255, 255, 0.95);
+  border-radius: 26px;
+}
+body[data-theme="pookie"] .brand-mark {
+  background: #d4f097;
+  color: #3a4d21;
+  border-color: rgba(240, 98, 146, 0.55);
+  box-shadow: 0 3px 10px rgba(93, 58, 70, 0.12);
+}
+body[data-theme="pookie"] .nav-ctrl-btn {
+  background: rgba(255, 255, 255, 0.92);
+  color: #4a2c3a;
+  border-color: rgba(244, 143, 177, 0.45);
+  border-radius: 16px;
+}
+body[data-theme="pookie"] .nav-ctrl-btn.primary-play {
+  background: linear-gradient(135deg, #fde2ea 0%, #e7e0fa 100%);
+  color: #4a2c3a;
+  border-color: rgba(179, 157, 219, 0.65);
+  box-shadow: 0 4px 16px rgba(179, 157, 219, 0.4);
+}
+body[data-theme="pookie"] .nav-ctrl-btn.playing {
+  background: #f06292;
+  color: #ffffff;
+  border-color: #f06292;
+}
+body[data-theme="pookie"] .nav-ctrl-btn.audio-active {
+  background: #fff3f8;
+  color: #d84376;
+  border-color: #f48fb1;
+}
+body[data-theme="pookie"] .theme-select {
+  background: rgba(255, 255, 255, 0.94);
+  color: #4a2c3a;
+  border: 1.5px solid rgba(244, 143, 177, 0.5);
+  border-radius: 16px;
+}
+body[data-theme="pookie"] .arc-hud {
+  background: rgba(255, 252, 248, 0.9);
+  border: 1.5px solid rgba(244, 143, 177, 0.48);
+  box-shadow: 0 14px 36px rgba(93, 58, 70, 0.14);
+}
+body[data-theme="pookie"] .arc-hud-state { font-family: 'Fredoka', sans-serif; color: #4a2c3a; }
+body[data-theme="pookie"] .arc-progress-track { background: rgba(244, 143, 177, 0.22); }
+body[data-theme="pookie"] .hud-mini-btn {
+  background: #fff0f5; color: #d84376; border-color: rgba(240, 98, 146, 0.45);
+}
+body[data-theme="pookie"] .hud-mini-btn:hover { background: #f06292; color: #fff; }
+body[data-theme="pookie"] .pill {
+  background: rgba(255, 255, 255, 0.85); color: #6e4857; border-color: rgba(244, 143, 177, 0.45);
+}
+body[data-theme="pookie"] .btn-primary {
+  background: #f06292; color: #ffffff; border-color: #f06292;
+  box-shadow: 0 8px 24px rgba(240, 98, 146, 0.35);
+}
+body[data-theme="pookie"] .btn-sound {
+  background: linear-gradient(135deg, #fff0f6 0%, #f3ecff 100%);
+  color: #d84376; border: 1.5px solid #f06292; text-shadow: none;
+}
+body[data-theme="pookie"] .btn-sound:hover,
+body[data-theme="pookie"] .btn-sound.playing {
+  background: #f06292; color: #ffffff; border-color: #f06292;
+}
+body[data-theme="pookie"] .btn-quiet {
+  background: rgba(255, 255, 255, 0.88); color: #4a2c3a; border: 1.5px solid rgba(244, 143, 177, 0.45);
+}
+body[data-theme="pookie"] .btn-quiet:hover {
+  background: #fff0f5; color: #d84376; border-color: #f06292;
+}
+body[data-theme="pookie"] .float-note {
+  background: rgba(255, 252, 248, 0.94);
+  border: 1.5px solid rgba(244, 143, 177, 0.5);
+  color: #4a2c3a;
+  box-shadow: 0 12px 28px rgba(93, 58, 70, 0.14);
+}
+body[data-theme="pookie"] .artifact {
+  background: #fff6fa;
+  border: 3px solid #f48fb1;
+  outline: 3px dashed rgba(179, 157, 219, 0.65);
+  outline-offset: 6px;
+  box-shadow: 0 22px 55px rgba(240, 98, 146, 0.25);
+}
+body[data-theme="pookie"] .artifact-gradient {
+  background: linear-gradient(180deg, rgba(255, 248, 240, 0.45) 0%, transparent 32%, transparent 66%, rgba(74, 44, 58, 0.65) 100%);
+}
+body[data-theme="pookie"] .artifact-top { color: #4a2c3a; text-shadow: 0 1px 6px rgba(255, 255, 255, 0.9); font-weight: 700; }
+body[data-theme="pookie"] .artifact-bottom { color: #ffffff; }
+body[data-theme="pookie"] .about-stamp {
+  background: rgba(255, 252, 248, 0.9);
+  border: 1.5px solid rgba(244, 143, 177, 0.45);
+}
+body[data-theme="pookie"] .tva-pill-btn {
+  background: rgba(255, 244, 248, 0.92); color: #7a5463; border-color: rgba(244, 143, 177, 0.4);
+}
+body[data-theme="pookie"] .tva-pill-btn.active,
+body[data-theme="pookie"] .tva-pill-btn:hover {
+  background: #f06292; color: #ffffff; border-color: #f06292;
+}
+body[data-theme="pookie"] .tva-preview-overlay strong { color: #ffffff; }
+body[data-theme="pookie"] .window { background: rgba(255, 255, 255, 0.92); border-color: rgba(244, 143, 177, 0.45); box-shadow: 0 10px 26px rgba(93, 58, 70, 0.1); }
+body[data-theme="pookie"] .code-lines { color: #c2185b; }
+body[data-theme="pookie"] .try-in-lab-btn { background: #fff0f5; color: #d84376; border-color: #f06292; }
+body[data-theme="pookie"] .try-in-lab-btn:hover { background: #f06292; color: #ffffff; }
+body[data-theme="pookie"] .lab-controls select,
+body[data-theme="pookie"] .lab-controls button { background: #ffffff; color: #4a2c3a; border-color: rgba(244, 143, 177, 0.45); }
+body[data-theme="pookie"] .lab-controls .run { background: #f06292; color: #ffffff; border-color: #f06292; }
+body[data-theme="pookie"] .editor-wrap { background: #261d24; }
+body[data-theme="pookie"] .yggdrasil-throne-frame {
+  background: #fff6fa;
+  border: 3px solid #f48fb1;
+  outline: 2.5px dashed rgba(179, 157, 219, 0.65);
+  outline-offset: 5px;
+  box-shadow: 0 20px 50px rgba(240, 98, 146, 0.22);
+}
+body[data-theme="pookie"] .yggdrasil-throne-frame .throne-caption {
+  background: rgba(255, 252, 248, 0.92); color: #d84376; border-color: rgba(244, 143, 177, 0.5);
+}
+body[data-theme="pookie"] .footer {
+  background: rgba(255, 248, 242, 0.9); color: #7a5463;
+}
+body[data-theme="pookie"] .theme-toast {
+  background: #fff8fb; color: #4a2c3a; border: 1.5px solid #f06292;
+  box-shadow: 0 12px 32px rgba(93, 58, 70, 0.16);
+}
+body[data-theme="pookie"] .admin-fab {
+  background: rgba(255, 252, 248, 0.94); color: #d84376; border-color: #f06292;
+  box-shadow: 0 8px 24px rgba(240, 98, 146, 0.28);
+}
+body[data-theme="pookie"] .admin-fab:hover { background: #f06292; color: #ffffff; }
+body[data-theme="pookie"] .admin-drawer {
+  background: #fff9f5; color: #4a2c3a; border-left: 2px solid #f48fb1;
+  box-shadow: -18px 0 60px rgba(93, 58, 70, 0.2);
+}
+body[data-theme="pookie"] .admin-box { background: #ffffff; border-color: rgba(244, 143, 177, 0.4); }
+body[data-theme="pookie"] .theme-gif-card { background: #fff5f8; border-color: rgba(244, 143, 177, 0.35); }
+body[data-theme="pookie"] .admin-field input,
+body[data-theme="pookie"] .admin-field textarea,
+body[data-theme="pookie"] .admin-field select { background: #ffffff; color: #4a2c3a; border-color: rgba(244, 143, 177, 0.45); }
+body[data-theme="pookie"] .admin-item-row { background: #fff5f8; border-color: rgba(244, 143, 177, 0.35); }
+
+/* ============================================================================
+   8. HUD, HERO, ABOUT, SKILLS, PROJECTS, CODE LAB, CONTACT, FOOTER
+   ============================================================================ */
+.arc-hud { position: fixed; left: 20px; bottom: 20px; z-index: 55; width: 315px; background: rgba(8, 13, 10, 0.88); backdrop-filter: blur(20px); border: 1px solid var(--line); border-radius: 18px; padding: 14px 16px; box-shadow: var(--shadow), 0 0 40px rgba(0,0,0,0.2); font-family: 'DM Mono', monospace; transition: background .35s, border-color .35s; }
+.arc-hud-head { display: flex; justify-content: space-between; align-items: center; font-size: 9.5px; color: var(--accent); text-transform: uppercase; margin-bottom: 4px; font-weight: 600; }
 .arc-hud-state { font: 800 13px 'Cinzel', serif; letter-spacing: .03em; color: var(--text); margin-bottom: 4px; text-transform: uppercase; }
 .arc-hud-quote { font-size: 10px; color: var(--muted); line-height: 1.4; min-height: 28px; }
 .arc-progress-track { height: 4px; background: rgba(255,255,255,0.1); border-radius: 99px; overflow: hidden; margin: 10px 0 8px; }
@@ -141,10 +459,11 @@ body.cinema-playing #bgVideo { opacity: 0.68; filter: contrast(1.15) saturate(1.
 .hero { min-height: 100svh; padding: 145px 0 70px; display: flex; align-items: center; position: relative; }
 .hero-grid { display: grid; grid-template-columns: 1.1fr .9fr; align-items: center; gap: 50px; }
 .hero h1 { font-size: clamp(48px, 7.2vw, 92px); line-height: .99; letter-spacing: -.085em; margin: 22px 0; font-weight: 800; max-width: 780px; }
+body[data-theme="pookie"] .hero h1 { font-family: 'Fredoka', Manrope, sans-serif; letter-spacing: -.03em; }
 .hero h1 .accent { color: var(--accent); text-shadow: 0 0 38px var(--glow); }
 .hero-copy { max-width: 540px; color: var(--muted); font-size: 15px; }
 .hero-actions { display: flex; gap: 14px; flex-wrap: wrap; margin: 28px 0 30px; }
-.btn { display: inline-flex; align-items: center; justify-content: center; gap: 10px; border: 1px solid var(--line); border-radius: 12px; padding: 13px 19px; font-size: 12.5px; font-weight: 800; transition: transform .2s, border-color .2s, background .2s, box-shadow .2s, color .2s; backdrop-filter: blur(12px); }
+.btn { display: inline-flex; align-items: center; justify-content: center; gap: 10px; border: 1px solid var(--line); border-radius: 14px; padding: 13px 19px; font-size: 12.5px; font-weight: 800; transition: transform .2s, border-color .2s, background .2s, box-shadow .2s, color .2s; backdrop-filter: blur(12px); }
 .btn:hover { transform: translateY(-3px); border-color: var(--accent); box-shadow: 0 10px 28px var(--glow); }
 .btn-primary { background: var(--accent); color: #0b100d; border-color: var(--accent); box-shadow: 0 0 25px var(--glow); }
 .btn-sound { background: linear-gradient(135deg, color-mix(in srgb, var(--accent) 22%, transparent), color-mix(in srgb, var(--accent2) 16%, transparent)); color: var(--accent); border: 1.5px solid var(--accent); box-shadow: 0 0 24px var(--glow), inset 0 0 14px color-mix(in srgb, var(--accent) 12%, transparent); text-shadow: 0 0 10px var(--glow); }
@@ -152,6 +471,8 @@ body.cinema-playing #bgVideo { opacity: 0.68; filter: contrast(1.15) saturate(1.
 .btn-sound.playing { background: var(--accent2); color: #0b100d; border-color: var(--accent2); }
 .btn-quiet { background: rgba(18, 28, 21, 0.85); color: var(--text); border: 1px solid color-mix(in srgb, var(--accent) 42%, transparent); }
 .btn-quiet:hover { background: color-mix(in srgb, var(--accent) 15%, transparent); color: var(--accent); }
+.btn-discord { border-color: rgba(88, 101, 242, 0.55) !important; color: #5865F2 !important; }
+.btn-discord:hover { background: #5865F2 !important; color: #ffffff !important; border-color: #5865F2 !important; box-shadow: 0 10px 28px rgba(88, 101, 242, 0.35) !important; }
 .hero-meta { display: flex; gap: 22px; flex-wrap:wrap; color: var(--muted); font: 10px 'DM Mono', monospace; text-transform: uppercase; }
 .hero-meta span { display: flex; align-items: center; gap: 8px; }
 
@@ -161,13 +482,13 @@ body.cinema-playing #bgVideo { opacity: 0.68; filter: contrast(1.15) saturate(1.
 .orbit:before, .orbit:after { content: ""; position: absolute; width: 9px; height: 9px; border-radius: 50%; background: var(--accent); box-shadow: 0 0 25px var(--accent); }
 .orbit:before { top: 13%; left: 17%; }
 .orbit:after { bottom: 19%; right: 9%; width: 5px; height: 5px; }
-.orbit.two { width: min(27vw, 305px); border-style: dashed; opacity: .5; animation-direction: reverse; animation-duration: 42s; }
+.orbit.two { width: min(27vw, 305px); border-style: dashed; opacity: .55; animation-direction: reverse; animation-duration: 42s; }
 .orbit.three { width: min(43vw, 480px); border-color: var(--line); animation-duration: 65s; }
-.artifact { width: min(355px, 80%); aspect-ratio: .82; border: 1.5px solid color-mix(in srgb, var(--accent) 55%, var(--line)); border-radius: 42% 42% 24px 24px; background: #060a07; position: relative; overflow: hidden; box-shadow: var(--shadow), 0 0 90px var(--glow); transform: rotate(-3deg); animation: float 7s ease-in-out infinite; }
+.artifact { width: min(355px, 80%); aspect-ratio: .82; border: 1.5px solid color-mix(in srgb, var(--accent) 55%, var(--line)); border-radius: 42% 42% 24px 24px; background: #060a07; position: relative; overflow: hidden; box-shadow: var(--shadow), 0 0 90px var(--glow); transform: rotate(-3deg); animation: float 7s ease-in-out infinite; transition: border-color .35s, background .35s; }
 .artifact-gradient { position: absolute; inset: 0; background: linear-gradient(180deg, rgba(4,7,5,0.45) 0%, transparent 35%, transparent 65%, rgba(4,7,5,0.9) 100%); pointer-events: none; }
 .artifact-top { position: absolute; z-index: 2; top: 20px; left: 20px; right: 20px; display: flex; justify-content: space-between; color: var(--accent); font: 9px 'DM Mono', monospace; text-shadow: 0 2px 8px #000; }
 .artifact-bottom { position: absolute; z-index: 2; bottom: 18px; left: 20px; right: 20px; display: flex; justify-content: space-between; align-items: end; color: var(--text); font: 10px 'DM Mono', monospace; text-shadow: 0 2px 8px #000; }
-.float-note { position: absolute; z-index: 3; background: rgba(12, 18, 14, 0.9); backdrop-filter: blur(14px); border: 1px solid var(--line); border-radius: 13px; padding: 12px 14px; box-shadow: var(--shadow); font: 10px 'DM Mono', monospace; }
+.float-note { position: absolute; z-index: 3; background: rgba(12, 18, 14, 0.9); backdrop-filter: blur(14px); border: 1px solid var(--line); border-radius: 14px; padding: 12px 14px; box-shadow: var(--shadow); font: 10px 'DM Mono', monospace; }
 .float-note strong { display: block; color: var(--accent); font-size: 11px; margin-bottom: 3px; }
 .note-a { top: 11%; right: -2%; }
 .note-b { bottom: 11%; left: -2%; }
@@ -176,9 +497,8 @@ body.cinema-playing #bgVideo { opacity: 0.68; filter: contrast(1.15) saturate(1.
 .about-grid { display: grid; grid-template-columns: .92fr 1.08fr; gap: 56px; align-items: center; }
 .about-stamp { border: 1px solid color-mix(in srgb, var(--tva, #f97316) 40%, transparent); background: rgba(14, 13, 11, 0.84); backdrop-filter: blur(16px); border-radius: var(--radius); padding: 24px; display: flex; flex-direction: column; justify-content: space-between; position: relative; overflow: hidden; box-shadow: var(--shadow); }
 .tva-preview-box { position: relative; height: 245px; border-radius: 14px; overflow: hidden; border: 1px solid color-mix(in srgb, var(--tva, #f97316) 40%, transparent); margin: 14px 0; }
-body[data-theme="anakin"], body[data-theme="butcher"] { --tva: var(--accent); }
 .tva-preview-box img { width: 100%; height: 100%; object-fit: cover; transition: transform .4s ease; }
-.tva-preview-overlay { position: absolute; inset: 0; background: linear-gradient(180deg, rgba(0,0,0,0.45) 0%, transparent 45%, rgba(0,0,0,0.88) 100%); padding: 14px; display: flex; flex-direction: column; justify-content: space-between; }
+.tva-preview-overlay { position: absolute; inset: 0; background: linear-gradient(180deg, rgba(0,0,0,0.45) 0%, transparent 45%, rgba(0,0,0,0.86) 100%); padding: 14px; display: flex; flex-direction: column; justify-content: space-between; }
 .tva-pills { display: grid; grid-template-columns: repeat(3, 1fr); gap: 7px; }
 .tva-pill-btn { background: rgba(25, 19, 14, 0.85); border: 1px solid color-mix(in srgb, var(--tva, #f97316) 30%, transparent); color: var(--muted); border-radius: 9px; padding: 8px 6px; font: 9px 'DM Mono', monospace; text-align: center; transition: .2s; }
 .tva-pill-btn.active, .tva-pill-btn:hover { border-color: var(--tva, #f97316); color: #fff; background: color-mix(in srgb, var(--tva, #f97316) 20%, transparent); }
@@ -192,7 +512,7 @@ body[data-theme="anakin"], body[data-theme="butcher"] { --tva: var(--accent); }
 /* Skills Section */
 .skill-grid { display: grid; grid-template-columns: repeat(4, 1fr); gap: 12px; }
 .skill { padding: 20px; border: 1px solid var(--line); border-radius: 17px; background: var(--panel); backdrop-filter: blur(14px); min-height: 150px; transition: transform .22s, border-color .22s, box-shadow .22s; }
-.skill:hover { transform: translateY(-5px); border-color: var(--accent); box-shadow: 0 14px 35px rgba(0,0,0,.5), 0 0 25px var(--glow); }
+.skill:hover { transform: translateY(-5px); border-color: var(--accent); box-shadow: 0 14px 35px var(--glow); }
 .skill-icon { width: 34px; height: 34px; border-radius: 10px; display: grid; place-items: center; background: var(--panel2); color: var(--accent); font: 13px 'DM Mono', monospace; margin-bottom: 18px; border: 1px solid var(--line); }
 .skill h3 { margin: 0; font-size: 14px; }
 .skill p { font-size: 11px; color: var(--muted); margin: 5px 0 0; }
@@ -207,14 +527,8 @@ body[data-theme="anakin"], body[data-theme="butcher"] { --tva: var(--accent); }
 .window-bar { height: 26px; border-bottom: 1px solid var(--line); display: flex; align-items: center; gap: 5px; padding: 0 10px; }
 .window-bar i { width: 5px; height: 5px; background: var(--muted); border-radius: 50%; opacity: .7; }
 .window-content { padding: 17px; font: 10px 'DM Mono', monospace; color: var(--muted); }
-.fake-title { font: 800 24px Manrope, sans-serif; letter-spacing: -.06em; color: var(--text); line-height: 1.1; margin-bottom: 10px; }
-.fake-accent { color: var(--accent); }
-.fake-line { height: 5px; width: 75%; background: var(--line); border-radius: 10px; margin: 9px 0; }
-.fake-line.short { width: 48%; }
-.fake-button { display: inline-block; background: var(--accent); width: 72px; height: 19px; border-radius: 5px; margin-top: 7px; }
-.project-visual.code .window-content { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; height: calc(100% - 26px); }
+.project-visual.code .window-content { display: grid; grid-template-columns: 1fr; gap: 10px; height: calc(100% - 26px); }
 .code-lines { font-size: 9px; line-height: 2; color: var(--accent); }
-.preview-tile { border: 1px solid var(--line); border-radius: 7px; padding: 12px; display: grid; place-items: center; text-align: center; }
 .project-body { padding: 22px; }
 .project-top { display: flex; align-items: center; justify-content: space-between; gap: 10px; }
 .project h3 { font-size: 20px; letter-spacing: -.05em; margin: 12px 0 6px; }
@@ -244,15 +558,16 @@ body[data-theme="anakin"], body[data-theme="butcher"] { --tva: var(--accent); }
 /* Contact */
 .contact-card { border: 1px solid color-mix(in srgb, var(--accent) 50%, var(--line)); border-radius: 28px; padding: clamp(25px, 4.5vw, 52px); background: radial-gradient(ellipse at 85% 30%, var(--glow), transparent 48%), var(--panel); backdrop-filter: blur(20px); display: grid; grid-template-columns: 1.05fr .95fr; gap: 34px; align-items: center; box-shadow: var(--shadow), 0 0 90px var(--glow); }
 .contact-card h2 { font-size: clamp(38px, 5.8vw, 68px); letter-spacing: -.08em; line-height: 1; margin: 15px 0; }
+body[data-theme="pookie"] .contact-card h2 { font-family: 'Fredoka', Manrope, sans-serif; letter-spacing: -.03em; }
 .contact-card p { color: var(--muted); max-width: 500px; font-size: 14px; }
 .contact-actions { display: flex; gap: 9px; flex-wrap: wrap; margin-top: 22px; }
-.yggdrasil-throne-frame { position: relative; height: 360px; border-radius: 22px; overflow: hidden; border: 1.5px solid color-mix(in srgb, var(--accent) 60%, var(--line)); background: #060a07; box-shadow: 0 20px 65px rgba(0,0,0,0.8), 0 0 55px var(--glow); }
+.yggdrasil-throne-frame { position: relative; height: 360px; border-radius: 22px; overflow: hidden; border: 1.5px solid color-mix(in srgb, var(--accent) 60%, var(--line)); background: #060a07; box-shadow: 0 20px 65px rgba(0,0,0,0.45), 0 0 55px var(--glow); }
 .yggdrasil-throne-frame .throne-caption { position: absolute; bottom: 12px; left: 14px; right: 14px; padding: 8px 12px; background: rgba(5, 10, 7, 0.82); backdrop-filter: blur(10px); border: 1px solid var(--line); border-radius: 10px; display: flex; justify-content: space-between; font: 9px 'DM Mono', monospace; color: var(--accent); text-transform: uppercase; }
 
 .footer { border-top: 1px solid var(--line); padding: 26px 0; color: var(--muted); font: 10px 'DM Mono', monospace; position: relative; z-index: 5; background: rgba(4,7,5,0.85); }
 .footer-inner { display: flex; justify-content: space-between; gap: 15px; flex-wrap: wrap; }
 .footer a:hover { color: var(--accent); }
-.theme-toast { position: fixed; z-index: 80; bottom: 20px; right: 20px; max-width: calc(100% - 40px); background: #101512; border: 1px solid var(--accent); border-radius: 12px; padding: 12px 15px; font: 11px 'DM Mono', monospace; box-shadow: var(--shadow); opacity: 0; transform: translateY(12px); pointer-events: none; transition: .25s; }
+.theme-toast { position: fixed; z-index: 12000; bottom: 20px; right: 20px; max-width: calc(100% - 40px); background: #101512; border: 1px solid var(--accent); border-radius: 12px; padding: 12px 15px; font: 11px 'DM Mono', monospace; box-shadow: var(--shadow); opacity: 0; transform: translateY(12px); pointer-events: none; transition: .25s; }
 .theme-toast.show { opacity: 1; transform: translateY(0); }
 .reveal { opacity: 0; transform: translateY(18px); transition: opacity .7s ease, transform .7s ease; }
 .reveal.visible { opacity: 1; transform: none; }
@@ -262,55 +577,195 @@ body[data-theme="anakin"], body[data-theme="butcher"] { --tva: var(--accent); }
   .skill-grid { grid-template-columns: repeat(2, 1fr); }
   .navlinks { gap: 14px; }
 }
-@media(max-width: 720px) {
+@media(max-width: 760px) {
   .wrap { width: min(100% - 28px, var(--max)); }
   .section { padding: 78px 0; }
-  .navlinks { display: none; position: absolute; top: 56px; left: 0; right: 0; padding: 15px; background: #0c120e; border: 1px solid var(--line); border-radius: 13px; flex-direction: column; gap: 14px; }
+  .navlinks { display: none; position: absolute; top: 62px; left: 0; right: 0; padding: 15px; background: var(--panel2); border: 1px solid var(--line); border-radius: 16px; flex-direction: column; gap: 14px; align-items: flex-start; }
   .navlinks.open { display: flex; }
+  .nav-projects-bow { display: none !important; }
   .menu-btn { display: block; }
   .projects, .lab-grid { grid-template-columns: 1fr; }
   .arc-hud { width: calc(100% - 24px); left: 12px; right: 12px; bottom: 10px; }
 }
 </style>
 </head>
-<body data-theme="loki">
+<body data-theme="pookie">
 
-<!-- 0. TEMPORAL LOOM LOADER -->
+<!-- POOKIE BACKGROUND AUDIO -->
+<audio id="pookieBgAudio" loop preload="auto">
+  <source src="pookie-bg.mp3" type="audio/mpeg">
+  <source src="pookie-bg.mp4" type="video/mp4">
+</audio>
+
+<!-- 0. TEMPORAL / POOKIE LOOM LOADER -->
 <div id="loom-loader" aria-hidden="true">
   <div class="loom-core"></div>
-  <div class="loom-text">WEAVING TIMELINE... <span id="loom-pct">0%</span></div>
+  <div class="loom-text" id="loom-label">WEAVING POOKIE TIMELINE... <span id="loom-pct">0%</span></div>
 </div>
 
-<!-- 1. PERSISTENT CINEMA VIDEO STAGE + YGGDRASIL SPINE CANVAS -->
+<!-- 1. PERSISTENT CINEMA VIDEO STAGE + ANIMATED CANVAS -->
 <div class="cinema-stage" aria-hidden="true">
   <video id="bgVideo" src="loki-arc.mp4" poster="frames/poster.jpg" preload="auto" playsinline loop muted></video>
   <div class="cinema-color-wash"></div>
   <canvas id="timelineSpineCanvas"></canvas>
 </div>
 
-<!-- 2. NAVBAR WITH SMOOTH AUDIO SCROLL GLIDE -->
+<!-- 1B. CUTE ANIMATED POOKIE STICKERS LAYER (ONLY VISIBLE IN POOKIE THEME) -->
+<div id="pookieStickersLayer" aria-hidden="true">
+  <!-- Top-Left: Pink Daisy Flower -->
+  <svg class="pk-sticker pk-float edge-desktop" style="top:96px; left:22px; width:56px;" viewBox="0 0 64 64">
+    <g stroke="#5D3A46" stroke-width="2.2" stroke-linejoin="round">
+      <circle cx="32" cy="14" r="10" fill="#F8BBD0"/>
+      <circle cx="49" cy="24" r="10" fill="#F8BBD0"/>
+      <circle cx="44" cy="44" r="10" fill="#F8BBD0"/>
+      <circle cx="20" cy="44" r="10" fill="#F8BBD0"/>
+      <circle cx="15" cy="24" r="10" fill="#F8BBD0"/>
+      <circle cx="32" cy="30" r="8" fill="#FFE082"/>
+    </g>
+  </svg>
+
+  <!-- Top-Left: Mini Pastel Hearts -->
+  <svg class="pk-sticker pk-twinkle" style="top:164px; left:72px; width:30px; animation-delay:0.4s;" viewBox="0 0 40 40">
+    <path d="M20 33 C10 25, 5 18, 9 11 C12 7, 17 8, 20 13 C23 8, 28 7, 31 11 C35 18, 30 25, 20 33 Z" fill="#F48FB1" stroke="#5D3A46" stroke-width="2"/>
+  </svg>
+
+  <!-- Top-Left: Lavender Bow -->
+  <svg class="pk-sticker pk-wiggle edge-desktop" style="top:248px; left:16px; width:52px; animation-delay:0.8s;" viewBox="0 0 64 46">
+    <g stroke="#5D3A46" stroke-width="2.2" stroke-linejoin="round" fill="#D1C4E9">
+      <path d="M32 20 C20 6, 4 10, 8 24 C10 30, 22 28, 32 22 Z"/>
+      <path d="M32 20 C44 6, 60 10, 56 24 C54 30, 42 28, 32 22 Z"/>
+      <path d="M29 24 L20 42 L28 38 L31 25 Z"/>
+      <path d="M35 24 L44 42 L36 38 L33 25 Z"/>
+      <circle cx="32" cy="21" r="5" fill="#B39DDB"/>
+    </g>
+  </svg>
+
+  <!-- Top-Right: Mint Ribbon Bow -->
+  <svg class="pk-sticker pk-wiggle edge-desktop" style="top:96px; right:24px; width:56px;" viewBox="0 0 64 46">
+    <g stroke="#5D3A46" stroke-width="2.2" stroke-linejoin="round" fill="#B2DFDB">
+      <path d="M32 20 C20 6, 4 10, 8 24 C10 30, 22 28, 32 22 Z"/>
+      <path d="M32 20 C44 6, 60 10, 56 24 C54 30, 42 28, 32 22 Z"/>
+      <path d="M29 24 L20 42 L28 38 L31 25 Z"/>
+      <path d="M35 24 L44 42 L36 38 L33 25 Z"/>
+      <circle cx="32" cy="21" r="5" fill="#80CBC4"/>
+    </g>
+  </svg>
+
+  <!-- Top-Right: Happy Yellow Smiley -->
+  <svg class="pk-sticker pk-float edge-desktop" style="top:164px; right:30px; width:44px; animation-delay:0.6s;" viewBox="0 0 56 56">
+    <g stroke="#5D3A46" stroke-width="2.2">
+      <circle cx="28" cy="28" r="22" fill="#FFF176"/>
+      <circle cx="21" cy="24" r="2.2" fill="#5D3A46" stroke="none"/>
+      <circle cx="35" cy="24" r="2.2" fill="#5D3A46" stroke="none"/>
+      <path d="M19 32 Q28 41 37 32" fill="none" stroke-linecap="round"/>
+    </g>
+  </svg>
+
+  <!-- Mid-Left: Cute Twin Cherries -->
+  <svg class="pk-sticker pk-sway edge-desktop" style="top:52%; left:22px; width:48px;" viewBox="0 0 64 64">
+    <g stroke="#5D3A46" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
+      <path d="M24 38 C26 22, 34 14, 42 10" fill="none" stroke="#81C784" stroke-width="2.6"/>
+      <path d="M44 42 C42 26, 40 18, 42 10" fill="none" stroke="#81C784" stroke-width="2.6"/>
+      <path d="M42 10 C50 8, 56 14, 52 20 C46 20, 42 16, 42 10 Z" fill="#A5D6A7"/>
+      <circle cx="22" cy="44" r="11" fill="#F48FB1"/>
+      <circle cx="44" cy="46" r="11" fill="#F48FB1"/>
+      <circle cx="18" cy="40" r="2.2" fill="#FFF" stroke="none"/>
+      <circle cx="40" cy="42" r="2.2" fill="#FFF" stroke="none"/>
+    </g>
+  </svg>
+
+  <!-- Mid-Left: Twinkling Sparkle -->
+  <svg class="pk-sticker pk-twinkle" style="top:44%; left:54px; width:26px; animation-delay:1.1s;" viewBox="0 0 32 32">
+    <path d="M16 2 Q16 16 2 16 Q16 16 16 30 Q16 16 30 16 Q16 16 16 2 Z" fill="#FFE082" stroke="#5D3A46" stroke-width="1.8" stroke-linejoin="round"/>
+  </svg>
+
+  <!-- Mid-Right: Fluttering Pastel Purple Butterfly -->
+  <svg class="pk-sticker pk-flutter edge-desktop" style="top:38%; right:30px; width:58px;" viewBox="0 0 70 60">
+    <g stroke="#5D3A46" stroke-width="2.2" stroke-linejoin="round">
+      <path d="M35 28 C20 6, 4 14, 12 30 C16 36, 26 34, 35 30 Z" fill="#D1C4E9"/>
+      <path d="M35 28 C50 6, 66 14, 58 30 C54 36, 44 34, 35 30 Z" fill="#D1C4E9"/>
+      <path d="M35 32 C22 32, 14 44, 24 50 C30 52, 34 42, 35 34 Z" fill="#F8BBD0"/>
+      <path d="M35 32 C48 32, 56 44, 46 50 C40 52, 36 42, 35 34 Z" fill="#F8BBD0"/>
+      <ellipse cx="35" cy="32" rx="3.2" ry="12" fill="#8E6A76"/>
+      <path d="M33 20 Q28 12 24 14" fill="none" stroke-linecap="round"/>
+      <path d="M37 20 Q42 12 46 14" fill="none" stroke-linecap="round"/>
+    </g>
+  </svg>
+
+  <!-- Mid-Right: Twinkling Star -->
+  <svg class="pk-sticker pk-twinkle" style="top:49%; right:64px; width:26px; animation-delay:0.5s;" viewBox="0 0 32 32">
+    <path d="M16 2 Q16 16 2 16 Q16 16 16 30 Q16 16 30 16 Q16 16 16 2 Z" fill="#F8BBD0" stroke="#5D3A46" stroke-width="1.8" stroke-linejoin="round"/>
+  </svg>
+
+  <!-- Bottom-Left: Blooming Lavender & Pink Flowers -->
+  <svg class="pk-sticker pk-sway edge-desktop" style="bottom:145px; left:20px; width:52px; animation-delay:0.3s;" viewBox="0 0 64 76">
+    <g stroke="#5D3A46" stroke-width="2.2" stroke-linejoin="round">
+      <path d="M32 36 V70" stroke="#81C784" stroke-width="3.2" stroke-linecap="round"/>
+      <path d="M32 56 C18 52, 16 42, 22 38 C28 42, 30 48, 32 56 Z" fill="#A5D6A7"/>
+      <circle cx="32" cy="14" r="9" fill="#D1C4E9"/>
+      <circle cx="44" cy="22" r="9" fill="#D1C4E9"/>
+      <circle cx="40" cy="34" r="9" fill="#D1C4E9"/>
+      <circle cx="24" cy="34" r="9" fill="#D1C4E9"/>
+      <circle cx="20" cy="22" r="9" fill="#D1C4E9"/>
+      <circle cx="32" cy="24" r="7" fill="#FFF176"/>
+    </g>
+  </svg>
+
+  <!-- Bottom-Right: Cute Smiling Cloud + Pink Tulip -->
+  <svg class="pk-sticker pk-float edge-desktop" style="bottom:150px; right:26px; width:64px; animation-delay:0.7s;" viewBox="0 0 80 56">
+    <g stroke="#5D3A46" stroke-width="2.2" stroke-linejoin="round">
+      <path d="M22 44 H58 C66 44 70 38 70 32 C70 25 64 21 58 21 C56 12 46 8 38 12 C32 8 22 12 21 21 C14 22 10 27 10 33 C10 39 15 44 22 44 Z" fill="#E3F2FD"/>
+      <circle cx="33" cy="30" r="1.8" fill="#5D3A46" stroke="none"/>
+      <circle cx="47" cy="30" r="1.8" fill="#5D3A46" stroke="none"/>
+      <path d="M36 33 Q40 37 44 33" fill="none" stroke-linecap="round"/>
+      <circle cx="28" cy="33" r="2.5" fill="#F8BBD0" stroke="none"/>
+      <circle cx="52" cy="33" r="2.5" fill="#F8BBD0" stroke="none"/>
+    </g>
+  </svg>
+
+  <svg class="pk-sticker pk-sway edge-desktop" style="bottom:68px; right:28px; width:46px; animation-delay:1.2s;" viewBox="0 0 64 76">
+    <g stroke="#5D3A46" stroke-width="2.2" stroke-linejoin="round">
+      <path d="M32 36 V70" stroke="#81C784" stroke-width="3.2" stroke-linecap="round"/>
+      <path d="M32 56 C18 52, 16 42, 22 38 C28 42, 30 48, 32 56 Z" fill="#A5D6A7"/>
+      <path d="M32 60 C46 56, 48 46, 42 42 C36 46, 34 52, 32 60 Z" fill="#A5D6A7"/>
+      <path d="M18 22 C18 36, 46 36, 46 22 L40 12 L32 20 L24 12 Z" fill="#F48FB1"/>
+    </g>
+  </svg>
+</div>
+
+<!-- 2. NAVBAR WITH DIRECT LINK TO project.html -->
 <div class="nav-shell">
   <nav class="nav" aria-label="Main navigation">
     <a class="brand" href="#home" data-nav-scroll="#home">
-      <span class="brand-mark">MK.</span>
-      <span>MAHAVIR KUMAR<span style="color:var(--accent)">/</span></span>
+      <span class="brand-mark"><img src="BS.jpg" alt="Mahavir Kumar" style="width:100%;height:100%;object-fit:cover;object-position:center top;border-radius:inherit;" onerror="this.style.display='none';this.parentElement.textContent='MK.';"></span>
+      <span>MAHAVIR KUMAR</span>
     </a>
 
     <div class="navlinks" id="navlinks">
       <a href="#about" data-nav-scroll="#about">About</a>
       <a href="#skills" data-nav-scroll="#skills">Stack</a>
-      <a href="#projects" data-nav-scroll="#projects">Projects</a>
+      <a href="project.html" class="nav-projects-link" title="Open Full C++ Projects Scrapbook">
+        <svg class="nav-projects-bow" viewBox="0 0 40 28" aria-hidden="true">
+          <g stroke="#5D3A46" stroke-width="2" stroke-linejoin="round" fill="#F8BBD0">
+            <path d="M20 13 C12 3, 2 6, 5 16 C7 20, 14 18, 20 14 Z"/>
+            <path d="M20 13 C28 3, 38 6, 35 16 C33 20, 26 18, 20 14 Z"/>
+            <circle cx="20" cy="13.5" r="3.4" fill="#F06292"/>
+          </g>
+        </svg>
+        Projects
+      </a>
       <a href="#lab" data-nav-scroll="#lab">Code lab</a>
       <a href="#contact" data-nav-scroll="#contact">Contact</a>
     </div>
 
     <div class="nav-right">
-      <button class="nav-ctrl-btn primary-play" id="autoPlayBtn" title="Auto-scroll the website with original video audio">▶ Play Journey</button>
-      <button class="nav-ctrl-btn audio-active" id="audioToggleBtn" title="Toggle calm scroll music & video audio">🔊 Audio On</button>
+      <button class="nav-ctrl-btn primary-play" id="autoPlayBtn" title="Auto-scroll the website with audio">▶ Play Journey</button>
+      <button class="nav-ctrl-btn audio-active" id="audioToggleBtn" title="Toggle calm scroll music &amp; video audio">🔊 Audio On</button>
       <select class="theme-select" id="themeSelect" aria-label="Choose visual theme">
-        <option value="loki">01 / Loki</option>
-        <option value="anakin">02 / Anakin</option>
-        <option value="butcher">03 / Butcher × Homelander</option>
+        <option value="pookie">01 / Pookie 🎀</option>
+        <option value="loki">02 / Loki</option>
+        <option value="anakin">03 / Anakin</option>
+        <option value="butcher">04 / Butcher × Homelander</option>
       </select>
       <button class="menu-btn" id="menuBtn" aria-label="Toggle menu">☰</button>
     </div>
@@ -319,9 +774,9 @@ body[data-theme="anakin"], body[data-theme="butcher"] { --tva: var(--accent); }
 
 <!-- 3. FLOATING NARRATIVE HUD -->
 <aside class="arc-hud" id="arcHud" aria-label="Timeline Narrative Tracker">
-  <div class="arc-hud-head"><span id="hudAct">ACT I // NEW YORK 2012</span><span id="hudPct">0%</span></div>
-  <div class="arc-hud-state" id="hudState">THE GOD OF MISCHIEF</div>
-  <div class="arc-hud-quote" id="hudQuote">"Now, the Battle of New York City. You versus those self-righteous Avengers."</div>
+  <div class="arc-hud-head"><span id="hudAct">ACT I // PASTEL BEGINNINGS</span><span id="hudPct">0%</span></div>
+  <div class="arc-hud-state" id="hudState">PASTEL BEGINNINGS</div>
+  <div class="arc-hud-quote" id="hudQuote">"Warm coffee, cute stickers, and clean C++ logic — one cozy step at a time."</div>
   <div class="arc-progress-track"><div class="arc-progress-fill" id="hudBar"></div></div>
   <div class="arc-hud-foot">
     <span><i class="hud-status-dot"></i><span id="hudModeLabel">CALM SCROLL AUDIO</span></span>
@@ -331,15 +786,15 @@ body[data-theme="anakin"], body[data-theme="butcher"] { --tva: var(--accent); }
 </aside>
 <input type="file" id="customVideoInput" accept="video/*" style="display:none">
 
-<!-- 4. HERO SECTION (ALWAYS DISPLAYS YOUR PER-THEME GIF!) -->
+<!-- 4. HERO SECTION -->
 <header class="hero" id="home">
   <div class="wrap hero-grid">
     <div class="hero-text">
       <div class="eyebrow" id="heroEyebrow"><span class="dot"></span> <span id="heroEyebrowText">Student · Developer in progress</span></div>
       <h1 id="heroTitle">Hello, I'm<br><span class="accent">Mahavir</span> Kumar<span style="color:var(--muted)">.</span></h1>
-      <p class="hero-copy" id="heroBio">Student at RRSDCE, currently focused on <strong style="color:var(--text)">Data Structures & Algorithms</strong> and development. I’m learning by building, breaking things, and making them better.</p>
+      <p class="hero-copy" id="heroBio">Student at RRSDCE, currently focused on <strong style="color:var(--text)">Data Structures &amp; Algorithms</strong> and development. I’m learning by building, breaking things, and making them better.</p>
       <div class="hero-actions">
-        <a class="btn btn-primary" href="#projects" data-nav-scroll="#projects">Explore my work <span>↗</span></a>
+        <a class="btn btn-primary" href="project.html">Explore my work <span>↗</span></a>
         <button class="btn btn-sound" id="heroPlayTrigger" type="button">▶ Play with Sound</button>
       </div>
       <div class="hero-meta">
@@ -353,11 +808,11 @@ body[data-theme="anakin"], body[data-theme="butcher"] { --tva: var(--accent); }
       <div class="orbit three"></div><div class="orbit"></div><div class="orbit two"></div>
       <div class="artifact">
         <div class="artifact-top"><span>MK / PORTFOLIO</span><span id="artifactTc">ACT I · ORIGIN</span></div>
-        <img class="theme-media-img" id="heroVillainGif" src="Loki-villan.gif" alt="Hero Arc GIF">
+        <img class="theme-media-img" id="heroVillainGif" src="pookie-hero.gif" alt="Hero Arc GIF">
         <div class="artifact-gradient"></div>
-        <div class="artifact-bottom"><span id="artifactCaption">MAKE. TEST. REPEAT.</span><span>↗</span></div>
+        <div class="artifact-bottom"><span id="artifactCaption">CODE. CREATE. SPARKLE.</span><span>↗</span></div>
       </div>
-      <div class="float-note note-a"><strong id="themeNote">TIME IS A TOOL.</strong><span id="themeSub">Every branch is a choice.</span></div>
+      <div class="float-note note-a"><strong id="themeNote">CUTE CODE, REAL LOGIC.</strong><span id="themeSub">Pastel vibes, serious builds.</span></div>
       <div class="float-note note-b"><strong id="statusTitle">STATUS: LEARNING</strong><span id="statusSub">DSA + DEVELOPMENT</span></div>
     </div>
   </div>
@@ -370,23 +825,23 @@ body[data-theme="anakin"], body[data-theme="butcher"] { --tva: var(--accent); }
       <div class="about-stamp reveal">
         <div class="eyebrow">01 / About me</div>
         <div class="tva-preview-box">
-          <img class="theme-media-img" id="tvaPreviewImg" src="Loki-villan.gif" alt="TVA Time Theater" loading="lazy">
+          <img class="theme-media-img" id="tvaPreviewImg" src="pookie-about.gif" alt="About Section GIF" loading="lazy">
           <div class="tva-preview-overlay">
-            <span class="mono" style="font-size:9px;color:var(--tva, #f97316)" id="tvaTag">ACT II // TVA TRIAL</span>
-            <strong style="font-size:15px" id="tvaQuote">"Y'all can live the lives you've always wanted."</strong>
+            <span class="mono" style="font-size:9px;color:var(--tva, #f06292)" id="tvaTag">01 // COZY STUDIO</span>
+            <strong style="font-size:15px" id="tvaQuote">"Turning late-night curiosity into working code."</strong>
           </div>
         </div>
         <div class="tva-pills">
-          <button class="tva-pill-btn active" data-idx="0">Origin Arc</button>
-          <button class="tva-pill-btn" data-idx="1">Turning Point</button>
-          <button class="tva-pill-btn" data-idx="2">Finale Arc</button>
+          <button class="tva-pill-btn active" data-idx="0">Cozy Desk</button>
+          <button class="tva-pill-btn" data-idx="1">C++ Spark</button>
+          <button class="tva-pill-btn" data-idx="2">Dream Mode</button>
         </div>
       </div>
       <div class="about-copy reveal">
         <div class="eyebrow">The person behind the pixels</div>
         <h3>Not here to look like a developer. Here to <span style="color:var(--accent)">become one.</span></h3>
         <p>I’m Mahavir Kumar, a student at RRSDCE building my foundation in problem-solving and software development. I believe the best way to learn is to create real things, understand why they work, and improve them with every iteration.</p>
-        <p>This portfolio is my digital workshop: a place to share experiments, projects, and the progress behind them. The visuals take inspiration from characters who command their own worlds—while the work and the journey are mine.</p>
+        <p>This portfolio is my digital workshop: a place to share experiments, projects, and the progress behind them. Switch between Pookie pastel vibes or cinematic worlds—while the work and the journey are mine.</p>
         <div class="stat-row">
           <div class="stat"><strong>DSA</strong><span>Problem solving</span></div>
           <div class="stat"><strong>WEB</strong><span>Building things</span></div>
@@ -403,9 +858,9 @@ body[data-theme="anakin"], body[data-theme="butcher"] { --tva: var(--accent); }
       <div class="skill-grid">
         <article class="skill reveal"><div class="skill-icon">{ }</div><h3>Programming</h3><p>C, C++, logic, syntax, and clean fundamentals.</p></article>
         <article class="skill reveal"><div class="skill-icon">⌘</div><h3>DSA</h3><p>Patterns, complexity, and problem solving.</p></article>
-        <article class="skill reveal"><div class="skill-icon">⌁</div><h3>HTML & CSS</h3><p>Structure, responsive layouts, and visual design.</p></article>
+        <article class="skill reveal"><div class="skill-icon">⌁</div><h3>HTML &amp; CSS</h3><p>Structure, responsive layouts, and visual design.</p></article>
         <article class="skill reveal"><div class="skill-icon">JS</div><h3>JavaScript</h3><p>Interactivity and browser-side logic.</p></article>
-        <article class="skill reveal"><div class="skill-icon">⌥</div><h3>Git & GitHub</h3><p>Version control and sharing my work.</p></article>
+        <article class="skill reveal"><div class="skill-icon">⌥</div><h3>Git &amp; GitHub</h3><p>Version control and sharing my work.</p></article>
         <article class="skill reveal"><div class="skill-icon">◈</div><h3>UI / UX</h3><p>Clarity, hierarchy, and thoughtful motion.</p></article>
         <article class="skill reveal"><div class="skill-icon">⚙</div><h3>Debugging</h3><p>Investigate, test, fix, repeat.</p></article>
         <article class="skill reveal"><div class="skill-icon">↗</div><h3>Always learning</h3><p>New tools, better habits, bigger builds.</p></article>
@@ -416,7 +871,16 @@ body[data-theme="anakin"], body[data-theme="butcher"] { --tva: var(--accent); }
   <!-- PROJECTS SECTION -->
   <section class="section" id="projects">
     <div class="wrap">
-      <div class="section-head reveal"><div><div class="eyebrow">03 / Selected experiments</div><h2>Ideas, becoming<br>real things.</h2></div><p>These are starter project cards—replace the examples with your actual projects as you build them. No pretend client work, just a space for real progress.</p></div>
+      <div class="section-head reveal">
+        <div>
+          <div class="eyebrow">03 / Selected experiments</div>
+          <h2>Ideas, becoming<br>real things.</h2>
+        </div>
+        <div style="display:flex; flex-direction:column; gap:14px; align-items:flex-start;">
+          <p>Quick previews live right here, or jump into my interactive infinite C++ scrapbook to compile and run my projects live.</p>
+          <a class="btn btn-primary" href="project.html">Open Full C++ Scrapbook <span>↗</span></a>
+        </div>
+      </div>
       <div class="projects"></div>
     </div>
   </section>
@@ -424,7 +888,7 @@ body[data-theme="anakin"], body[data-theme="butcher"] { --tva: var(--accent); }
   <!-- CODE LAB SECTION -->
   <section class="section" id="lab">
     <div class="wrap">
-      <div class="section-head reveal"><div><div class="eyebrow">04 / Check your code</div><h2>Your turn.<br>Make it work.</h2></div><p>Write HTML, CSS, or JavaScript and run it in the preview. This playground runs browser code only; it does not execute C, C++, Java, or Python on a server.</p></div>
+      <div class="section-head reveal"><div><div class="eyebrow">04 / Check your code</div><h2>Your turn.<br>Make it work.</h2></div><p>Write HTML, CSS, or JavaScript and run it in the preview. For live C++17 compilation, head over to the C++ Scrapbook page.</p></div>
       <div class="lab-shell reveal">
         <div class="lab-top">
           <div class="lab-title">MK / SANDBOX <small>Browser-based experiment environment</small></div>
@@ -454,27 +918,31 @@ body[data-theme="anakin"], body[data-theme="butcher"] { --tva: var(--accent); }
           <span>Tip: <strong>Ctrl / Cmd + Enter</strong> to run</span>
         </div>
       </div>
-      <p class="lab-note">Safety note: the preview is isolated in a sandboxed iframe. Avoid pasting code you don’t trust. This is a front-end playground, not a full compiler.</p>
+      <p class="lab-note">Safety note: the preview is isolated in a sandboxed iframe. Avoid pasting code you don’t trust.</p>
     </div>
   </section>
 
-  <!-- CONTACT SECTION (ALWAYS DISPLAYS YOUR PER-THEME CONTACT GIF!) -->
+  <!-- CONTACT SECTION -->
   <section class="section" id="contact">
     <div class="wrap">
       <div class="contact-card reveal">
         <div>
           <div class="eyebrow">05 / Let's connect</div>
           <h2>Build something<br><span style="color:var(--accent)">worth sharing.</span></h2>
-          <p id="contactCopy">I’m learning, building, and looking forward to connecting with people who enjoy making things. Like Loki holding the green branches of Yggdrasil at the end of the journey—every connection weaves a stronger timeline.</p>
+          <p id="contactCopy">I’m learning, building, and always excited to connect with friendly builders and coders. Drop a hello anytime—let’s weave something fun and meaningful together!</p>
           <div class="contact-actions">
-            <a class="btn btn-primary" href="mailto:Coder.mahi@gmail.com" id="emailLink">Email me ↗</a>
-            <a class="btn btn-quiet" href="https://github.com/" target="_blank" rel="noreferrer">GitHub ↗</a>
-            <a class="btn btn-quiet" href="https://www.linkedin.com/" target="_blank" rel="noreferrer">LinkedIn ↗</a>
+            <a class="btn btn-primary" href="mailto:Codermahi@gmail.com" id="emailLink">Email me ↗</a>
+            <a class="btn btn-quiet" href="https://github.com/coder-mahi" target="_blank" rel="noreferrer">GitHub ↗</a>
+            <a class="btn btn-quiet" href="https://www.linkedin.com/in/mahavir-kumar-17362a42a/" target="_blank" rel="noreferrer">LinkedIn ↗</a>
+            <a class="btn btn-quiet btn-discord" href="https://discord.gg/KdbJZrNjWF" target="_blank" rel="noreferrer">
+              <svg width="16" height="16" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M20.317 4.37a19.791 19.791 0 0 0-4.885-1.515.074.074 0 0 0-.079.037c-.21.375-.444.864-.608 1.25a18.27 18.27 0 0 0-5.487 0 12.64 12.64 0 0 0-.617-1.25.077.077 0 0 0-.079-.037A19.736 19.736 0 0 0 3.677 4.37a.07.07 0 0 0-.032.027C.533 9.046-.32 13.58.099 18.057a.082.082 0 0 0 .031.057 19.9 19.9 0 0 0 5.993 3.03.078.078 0 0 0 .084-.028c.462-.63.874-1.295 1.226-1.994a.076.076 0 0 0-.041-.106 13.107 13.107 0 0 1-1.872-.892.077.077 0 0 1-.008-.128 10.2 10.2 0 0 0 .372-.292.074.074 0 0 1 .077-.01c3.928 1.793 8.18 1.793 12.062 0a.074.074 0 0 1 .078.01c.12.098.246.198.373.292a.077.077 0 0 1-.006.127 12.299 12.299 0 0 1-1.873.892.077.077 0 0 0-.041.107c.36.698.772 1.362 1.225 1.993a.076.076 0 0 0 .084.028 19.839 19.839 0 0 0 6.002-3.03.077.077 0 0 0 .032-.054c.5-5.177-.838-9.674-3.549-13.66a.061.061 0 0 0-.031-.028zM8.02 15.33c-1.183 0-2.157-1.085-2.157-2.419 0-1.333.956-2.419 2.157-2.419 1.21 0 2.176 1.096 2.157 2.42 0 1.333-.956 2.418-2.157 2.418zm7.975 0c-1.183 0-2.157-1.085-2.157-2.419 0-1.333.955-2.419 2.157-2.419 1.21 0 2.176 1.096 2.157 2.42 0 1.333-.946 2.418-2.157 2.418z"/></svg>
+              Join Community (Discord) ↗
+            </a>
           </div>
         </div>
         <div class="yggdrasil-throne-frame">
-          <img class="theme-media-img" id="contactHeroGif" src="Loki-hero.gif" alt="Contact Hero Arc GIF" loading="lazy">
-          <div class="throne-caption"><span id="throneCapA">ACT V // GOD OF STORIES</span><span id="throneCapB">FOR YOU. FOR ALL OF US.</span></div>
+          <img class="theme-media-img" id="contactHeroGif" src="pookie-contact.gif" alt="Contact Section GIF" loading="lazy">
+          <div class="throne-caption"><span id="throneCapA">ACT V // POOKIE DEV MODE</span><span id="throneCapB">MADE WITH HEART &amp; CODE 🎀</span></div>
         </div>
       </div>
     </div>
@@ -484,7 +952,7 @@ body[data-theme="anakin"], body[data-theme="butcher"] { --tva: var(--accent); }
 <footer class="footer">
   <div class="wrap footer-inner">
     <span>© <span id="year"></span> MAHAVIR KUMAR · BUILT TO KEEP EVOLVING</span>
-    <span><a href="#home" data-nav-scroll="#home">Back to top ↑</a> · <span id="footerTheme">LOKI MODE</span></span>
+    <span><a href="#home" data-nav-scroll="#home">Back to top ↑</a> · <span id="footerTheme">POOKIE MODE 🎀</span></span>
   </div>
 </footer>
 <div class="theme-toast" id="themeToast" role="status" aria-live="polite">Theme changed.</div>
@@ -492,7 +960,7 @@ body[data-theme="anakin"], body[data-theme="butcher"] { --tva: var(--accent); }
 <script id="mainEngineScript">
 (() => {
   /* ==========================================================================
-     0. TEMPORAL LOOM LOADER LOGIC
+     0. LOOM LOADER LOGIC
      ========================================================================== */
   const loaderEl = document.getElementById('loom-loader');
   const pctEl = document.getElementById('loom-pct');
@@ -510,23 +978,23 @@ body[data-theme="anakin"], body[data-theme="butcher"] { --tva: var(--accent); }
       clearInterval(loaderInterval);
       pctEl.textContent = '100%';
       setTimeout(() => {
-        pctEl.textContent = 'STABILIZED';
-        pctEl.style.color = '#fff';
+        pctEl.textContent = 'READY 🎀';
         setTimeout(() => {
           loaderEl.classList.add('loom-blast');
           setTimeout(() => { loaderEl.style.display = 'none'; }, 1200);
-        }, 250);
-      }, 150);
+        }, 220);
+      }, 140);
     };
     if (document.readyState === 'complete') finishLoader();
     else window.addEventListener('load', finishLoader, { once: true });
   }
 
-  gsap.registerPlugin(ScrollTrigger);
+  if (window.gsap && window.ScrollTrigger) gsap.registerPlugin(ScrollTrigger);
   const $ = s => document.querySelector(s);
   const $$ = s => document.querySelectorAll(s);
   const body = document.body;
   const video = $('#bgVideo');
+  const pookieBgAudio = $('#pookieBgAudio');
   const autoPlayBtn = $('#autoPlayBtn');
   const heroPlayTrigger = $('#heroPlayTrigger');
   const audioToggleBtn = $('#audioToggleBtn');
@@ -535,11 +1003,102 @@ body[data-theme="anakin"], body[data-theme="butcher"] { --tva: var(--accent); }
 
   const DURATION = 61.2;
 
-  // Smart GIF Resolver: tries exact name, -gif.gif variants, lowercase, Capitalized, and frames/ subfolder
-  window.resolveSmartGif = function(imgEl, rawPath) {
-    if (!imgEl || !rawPath) return;
-    if (rawPath.startsWith('blob:') || rawPath.startsWith('data:') || rawPath.startsWith('http')) {
+  /* ==========================================================================
+     BUILT-IN CUTE KAWAII SVG FALLBACK ART FOR POOKIE (NO BROKEN IMAGE ICONS!)
+     ========================================================================== */
+  function svgUri(svg) {
+    return 'data:image/svg+xml;charset=utf-8,' + encodeURIComponent(svg.trim());
+  }
+
+  const POOKIE_FALLBACKS = {
+    hero: svgUri(`
+      <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 360 440">
+        <defs>
+          <linearGradient id="pkH" x1="0" y1="0" x2="1" y2="1">
+            <stop offset="0%" stop-color="#FFE6F0"/>
+            <stop offset="50%" stop-color="#FFF5E8"/>
+            <stop offset="100%" stop-color="#EDE7F6"/>
+          </linearGradient>
+        </defs>
+        <rect width="360" height="440" fill="url(#pkH)"/>
+        <circle cx="80" cy="95" r="46" fill="#F8BBD0" opacity="0.45"/>
+        <circle cx="290" cy="340" r="58" fill="#D1C4E9" opacity="0.45"/>
+        <!-- Cute pastel laptop card -->
+        <rect x="64" y="128" width="232" height="168" rx="22" fill="#FFFFFF" stroke="#5D3A46" stroke-width="3.5"/>
+        <rect x="64" y="128" width="232" height="34" rx="22" fill="#F8BBD0" stroke="#5D3A46" stroke-width="3.5"/>
+        <circle cx="86" cy="145" r="5" fill="#FFF"/>
+        <circle cx="102" cy="145" r="5" fill="#FFF176"/>
+        <circle cx="118" cy="145" r="5" fill="#B2DFDB"/>
+        <text x="180" y="210" text-anchor="middle" font-family="monospace" font-size="18" font-weight="bold" fill="#F06292">&lt;Hello Pookie /&gt;</text>
+        <text x="180" y="240" text-anchor="middle" font-family="monospace" font-size="13" fill="#8A6573">C++ · DSA · Web Dev</text>
+        <!-- Smiling Cloud Mascot -->
+        <g transform="translate(132, 54)" stroke="#5D3A46" stroke-width="2.6" stroke-linejoin="round">
+          <path d="M18 46 H78 C88 46 94 38 94 30 C94 21 86 16 78 16 C75 4 62 0 51 5 C43 0 30 4 28 16 C18 17 12 24 12 32 C12 40 14 46 18 46 Z" fill="#FFFFFF"/>
+          <circle cx="42" cy="28" r="2.5" fill="#5D3A46" stroke="none"/>
+          <circle cx="62" cy="28" r="2.5" fill="#5D3A46" stroke="none"/>
+          <path d="M47 32 Q52 37 57 32" fill="none" stroke-linecap="round"/>
+          <circle cx="35" cy="32" r="3.2" fill="#F8BBD0" stroke="none"/>
+          <circle cx="69" cy="32" r="3.2" fill="#F8BBD0" stroke="none"/>
+        </g>
+        <!-- Cute pink bow bottom -->
+        <g transform="translate(148, 326)" stroke="#5D3A46" stroke-width="2.4" stroke-linejoin="round" fill="#F8BBD0">
+          <path d="M32 16 C20 3, 4 7, 8 20 C10 26, 22 24, 32 18 Z"/>
+          <path d="M32 16 C44 3, 60 7, 56 20 C54 26, 42 24, 32 18 Z"/>
+          <circle cx="32" cy="17" r="5" fill="#F06292"/>
+        </g>
+      </svg>
+    `),
+    about: svgUri(`
+      <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 420 260">
+        <defs>
+          <linearGradient id="pkA" x1="0" y1="0" x2="1" y2="1">
+            <stop offset="0%" stop-color="#FCE4EC"/>
+            <stop offset="50%" stop-color="#FFF8E1"/>
+            <stop offset="100%" stop-color="#E1F5FE"/>
+          </linearGradient>
+        </defs>
+        <rect width="420" height="260" fill="url(#pkA)"/>
+        <rect x="52" y="36" width="316" height="186" rx="22" fill="#FFFFFF" stroke="#5D3A46" stroke-width="3"/>
+        <text x="210" y="96" text-anchor="middle" font-family="monospace" font-size="16" font-weight="bold" fill="#5D3A46">COZY CODE STUDIO 🎀</text>
+        <text x="210" y="130" text-anchor="middle" font-family="monospace" font-size="13" fill="#F06292">while (learning) { build(); }</text>
+        <g transform="translate(178, 154)" stroke="#5D3A46" stroke-width="2.2" fill="#FFF176">
+          <path d="M10 18 Q10 28 0 28 Q10 28 10 38 Q10 28 20 28 Q10 28 10 18 Z" fill="#F8BBD0"/>
+          <path d="M52 8 Q52 20 40 20 Q52 20 52 32 Q52 20 64 20 Q52 20 52 8 Z" fill="#FFE082"/>
+        </g>
+      </svg>
+    `),
+    contact: svgUri(`
+      <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 420 360">
+        <defs>
+          <linearGradient id="pkC" x1="0" y1="0" x2="1" y2="1">
+            <stop offset="0%" stop-color="#F3E5F5"/>
+            <stop offset="55%" stop-color="#FFF0F5"/>
+            <stop offset="100%" stop-color="#E8F5E9"/>
+          </linearGradient>
+        </defs>
+        <rect width="420" height="360" fill="url(#pkC)"/>
+        <!-- Cute pastel love letter / mail envelope -->
+        <g transform="translate(85, 86)" stroke="#5D3A46" stroke-width="3.2" stroke-linejoin="round">
+          <rect x="0" y="0" width="250" height="168" rx="20" fill="#FFFFFF"/>
+          <path d="M8 14 L125 102 L242 14" fill="#FCE4EC"/>
+          <path d="M125 76 C113 64, 102 74, 110 88 C116 96, 125 102, 125 102 C125 102, 134 96, 140 88 C148 74, 137 64, 125 76 Z" fill="#F06292"/>
+        </g>
+        <text x="210" y="294" text-anchor="middle" font-family="monospace" font-size="14" font-weight="bold" fill="#5D3A46">LET'S BUILD TOGETHER ✨</text>
+      </svg>
+    `)
+  };
+
+  // Smart GIF Resolver with graceful Pookie SVG fallback so images NEVER show broken icons
+  window.resolveSmartGif = function(imgEl, rawPath, sectionSlot = 'hero') {
+    if (!imgEl) return;
+    const fallbackSvg = POOKIE_FALLBACKS[sectionSlot] || POOKIE_FALLBACKS.hero;
+    if (!rawPath) {
       imgEl.onerror = null;
+      imgEl.src = fallbackSvg;
+      return;
+    }
+    if (rawPath.startsWith('blob:') || rawPath.startsWith('data:') || rawPath.startsWith('http')) {
+      imgEl.onerror = () => { imgEl.onerror = null; imgEl.src = fallbackSvg; };
       imgEl.src = rawPath;
       return;
     }
@@ -556,16 +1115,44 @@ body[data-theme="anakin"], body[data-theme="butcher"] { --tva: var(--accent); }
     let idx = 0;
     imgEl.onerror = () => {
       idx++;
-      if (idx < candidates.length) imgEl.src = candidates[idx];
-      else imgEl.onerror = null;
+      if (idx < candidates.length) {
+        imgEl.src = candidates[idx];
+      } else {
+        imgEl.onerror = null;
+        imgEl.src = fallbackSvg;
+      }
     };
     imgEl.src = candidates[0];
   };
 
-  const ARCS = window.CUSTOM_ARCS || {
+  /* ==========================================================================
+     4 THEME ARCS (POOKIE FIRST + LOKI + ANAKIN + BUTCHER)
+     ========================================================================== */
+  const DEFAULT_ARCS = {
+    pookie: {
+      video: '', poster: '',
+      heroGif: 'pookie-hero.gif', aboutGif: 'pookie-about.gif', contactGif: 'pookie-contact.gif',
+      chapters: [
+        { end: 0.20, act: 'ACT I // PASTEL BEGINNINGS', state: 'PASTEL BEGINNINGS', quote: '"Warm coffee, cute stickers, and clean C++ logic — one cozy step at a time."', tint: '#ff9ebb' },
+        { end: 0.42, act: 'ACT II // COZY CODE STUDIO', state: 'COZY CODE STUDIO', quote: '"Every bug is just a puzzle wearing a bow. Debug gently, learn deeply."', tint: '#c5a3ff' },
+        { end: 0.65, act: 'ACT III // RIBBON & LOGIC', state: 'RIBBON & LOGIC', quote: '"Connecting ideas like pink threads across an infinite scrapbook."', tint: '#ffd180' },
+        { end: 0.85, act: 'ACT IV // CREATIVE SPARK', state: 'CREATIVE SPARK', quote: '"From constructors to interactive web apps — building things that feel alive."', tint: '#80cbc4' },
+        { end: 1.01, act: 'ACT V // POOKIE DEV MODE', state: 'POOKIE DEV MODE', quote: '"Soft aesthetics, sharp algorithms. Ready to build the next big thing 🎀"', tint: '#f06292' }
+      ],
+      pills: [
+        { label: 'Cozy Desk', tag: '01 // COZY STUDIO', quote: '"Turning late-night curiosity into working code."', which: 'about' },
+        { label: 'C++ Spark', tag: '02 // C++ & DSA', quote: '"Clean fundamentals, constructors, and algorithms."', which: 'hero' },
+        { label: 'Dream Mode', tag: '03 // POOKIE DEV', quote: '"Made with heart, curiosity, and pastel sparkles."', which: 'contact' }
+      ],
+      note: 'CUTE CODE, REAL LOGIC.', sub: 'Pastel vibes, serious builds.', footer: 'POOKIE MODE 🎀',
+      caption: 'CODE. CREATE. SPARKLE.',
+      contact: 'I’m learning, building, and always excited to connect with friendly builders and coders. Drop a hello anytime—let’s weave something fun and meaningful together!',
+      capA: 'ACT V // POOKIE DEV MODE', capB: 'MADE WITH HEART & CODE 🎀',
+      chime: [523.25, 659.25, 783.99, 1046.50]
+    },
     loki: {
       video: 'loki-arc.mp4', poster: 'frames/poster.jpg',
-      heroGif: 'Loki-villan.gif', contactGif: 'Loki-hero.gif',
+      heroGif: 'Loki-villan.gif', aboutGif: 'Loki-villan.gif', contactGif: 'Loki-hero.gif',
       chapters: [
         { end: 0.20, act: 'ACT I // NEW YORK 2012', state: 'THE GOD OF MISCHIEF', quote: '"Now, the Battle of New York City. You versus those self-righteous Avengers."', tint: '#38bdf8' },
         { end: 0.42, act: 'ACT II // TVA THEATER', state: 'THE VARIANT ON TRIAL', quote: '"You want the Infinity Gauntlet? Yours. Throne of Asgard? No problem."', tint: '#f97316' },
@@ -574,8 +1161,8 @@ body[data-theme="anakin"], body[data-theme="butcher"] { --tva: var(--accent); }
         { end: 1.01, act: 'ACT V // YGGDRASIL', state: 'GOD OF STORIES', quote: '"I am Loki, of Asgard, and I am burdened with glorious purpose."', tint: '#76e843' }
       ],
       pills: [
-        { label: 'Variant Arc', tag: '01 // THE VARIANT', quote: '"Y\'all can live the lives you\'ve always wanted."', which: 'hero' },
-        { label: 'The Gauntlet', frame: 'frames/gauntlet.jpg', tag: '02 // INFINITY GAUNTLET', quote: '"You want the Infinity Gauntlet? Yours."' },
+        { label: 'Variant Arc', tag: '01 // THE VARIANT', quote: '"Y\'all can live the lives you\'ve always wanted."', which: 'about' },
+        { label: 'The Gauntlet', frame: 'frames/gauntlet.jpg', tag: '02 // INFINITY GAUNTLET', quote: '"You want the Infinity Gauntlet? Yours."', which: 'hero' },
         { label: 'Ascension', tag: '03 // GLORIOUS PURPOSE', quote: '"I know what kind of god I need to be."', which: 'contact' }
       ],
       note: 'TIME IS A TOOL.', sub: 'Every branch is a choice.', footer: 'LOKI MODE',
@@ -586,7 +1173,7 @@ body[data-theme="anakin"], body[data-theme="butcher"] { --tva: var(--accent); }
     },
     anakin: {
       video: 'https://hebbkx1anhila5yf.public.blob.vercel-storage.com/anakin-ha755g5anbpBTxmj9bVKC2RuMiiKH3.webm',
-      heroGif: 'anakin-gif.gif', contactGif: 'anakin-hero.gif',
+      heroGif: 'anakin-gif.gif', aboutGif: 'anakin-gif.gif', contactGif: 'anakin-hero.gif',
       chapters: [
         { end: 0.20, act: 'ACT I // TATOOINE', state: 'THE CHOSEN ONE', quote: '"I\'m a person, and my name is Anakin."', tint: '#4aa8ff' },
         { end: 0.42, act: 'ACT II // THE CLONE WARS', state: 'THE HERO WITH NO FEAR', quote: '"This is where the fun begins."', tint: '#60a5fa' },
@@ -595,7 +1182,7 @@ body[data-theme="anakin"], body[data-theme="butcher"] { --tva: var(--accent); }
         { end: 1.01, act: 'ACT V // THE DARK SIDE', state: 'LORD VADER', quote: '"I have brought peace, freedom, justice, and security to my new Empire."', tint: '#ff1f2d' }
       ],
       pills: [
-        { label: 'Chosen One', tag: '01 // THE CHOSEN ONE', quote: '"I\'m a person, and my name is Anakin."', which: 'hero' },
+        { label: 'Chosen One', tag: '01 // THE CHOSEN ONE', quote: '"I\'m a person, and my name is Anakin."', which: 'about' },
         { label: 'The Duel', tag: '02 // MUSTAFAR', quote: '"You underestimate my power!"', which: 'hero' },
         { label: 'The Sith', tag: '03 // LORD VADER', quote: '"From my point of view, the Jedi are evil!"', which: 'contact' }
       ],
@@ -607,7 +1194,7 @@ body[data-theme="anakin"], body[data-theme="butcher"] { --tva: var(--accent); }
     },
     butcher: {
       video: 'https://hebbkx1anhila5yf.public.blob.vercel-storage.com/Butcher-q5CWAEauScDGCaYqEdNpYzn6G0EwJX.webm',
-      heroGif: 'butcher-gif.gif', contactGif: 'butcher-gif.gif',
+      heroGif: 'butcher-gif.gif', aboutGif: 'butcher-gif.gif', contactGif: 'butcher-gif.gif',
       chapters: [
         { end: 0.20, act: 'ACT I // VOUGHT TOWER', state: 'THE SEVEN', quote: '"You guys are the real heroes."', tint: '#2f6bff' },
         { end: 0.42, act: 'ACT II // THE BOYS', state: 'NO CAPES. NO MERCY.', quote: '"Supes don\'t get a free pass. Not on my watch."', tint: '#e8c46a' },
@@ -616,7 +1203,7 @@ body[data-theme="anakin"], body[data-theme="butcher"] { --tva: var(--accent); }
         { end: 1.01, act: 'ACT V // NO SAINTS', state: 'DIABOLICAL', quote: '"Diabolical."', tint: '#ff2e1f' }
       ],
       pills: [
-        { label: 'The Boys', tag: '01 // THE BOYS', quote: '"Supes don\'t get a free pass."', which: 'hero' },
+        { label: 'The Boys', tag: '01 // THE BOYS', quote: '"Supes don\'t get a free pass."', which: 'about' },
         { label: 'Heat Vision', tag: '02 // HOMELANDER', quote: '"I can do whatever I want."', which: 'hero' },
         { label: 'Diabolical', tag: '03 // BILLY BUTCHER', quote: '"Diabolical."', which: 'contact' }
       ],
@@ -627,10 +1214,17 @@ body[data-theme="anakin"], body[data-theme="butcher"] { --tva: var(--accent); }
       chime: [196.00, 233.08, 293.66, 349.23]
     }
   };
+
+  // Merge baked CUSTOM_ARCS safely so pookie is always guaranteed to exist
+  const ARCS = Object.assign({}, DEFAULT_ARCS, window.CUSTOM_ARCS || {});
+  ['pookie', 'loki', 'anakin', 'butcher'].forEach(k => {
+    ARCS[k] = Object.assign({}, DEFAULT_ARCS[k], (window.CUSTOM_ARCS && window.CUSTOM_ARCS[k]) || {});
+    if (!ARCS[k].aboutGif) ARCS[k].aboutGif = ARCS[k].heroGif;
+  });
   window.ARCS_REF = ARCS;
 
-  let currentTheme = 'loki';
-  let CHAPTERS = ARCS.loki.chapters;
+  let currentTheme = 'pookie';
+  let CHAPTERS = ARCS.pookie.chapters;
   let isAutoPlaying = false;
   let isAudioEnabled = true;
   let isNavGliding = false;
@@ -643,7 +1237,20 @@ body[data-theme="anakin"], body[data-theme="butcher"] { --tva: var(--accent); }
   video.addEventListener('seeking', () => { isVideoSeeking = true; });
   video.addEventListener('seeked', () => { isVideoSeeking = false; });
 
-  /* Audio Engine */
+  /* ==========================================================================
+     AUDIO ENGINE (POOKIE BG AUDIO + CALM SCROLL SYNTH + THEME CHIMES)
+     ========================================================================== */
+  function syncPookieBgAudio() {
+    if (!pookieBgAudio) return;
+    if (currentTheme === 'pookie' && isAudioEnabled) {
+      pookieBgAudio.volume = 0.45;
+      pookieBgAudio.play().catch(() => {});
+    } else {
+      pookieBgAudio.pause();
+    }
+  }
+  window.syncPookieBgAudio = syncPookieBgAudio;
+
   const CALM_FREQS = [73.42, 110.00, 174.61, 220.00, 261.63, 329.63];
   function initCalmMusicEngine() {
     if (audioCtx) { if (audioCtx.state === 'suspended') audioCtx.resume().catch(() => {}); return; }
@@ -661,15 +1268,17 @@ body[data-theme="anakin"], body[data-theme="butcher"] { --tva: var(--accent); }
   }
 
   function swellCalmScrollMusic(intensity = 0.22, holdMs = 420) {
-    if (!isAudioEnabled || isAutoPlaying) return;
+    if (!isAudioEnabled || (isAutoPlaying && currentTheme !== 'pookie')) return;
     initCalmMusicEngine();
     if (!audioCtx || !masterCalmGain || !filterNode) return;
     const now = audioCtx.currentTime;
     filterNode.frequency.setTargetAtTime(420 + targetProgress * 750, now, 0.25);
-    masterCalmGain.gain.setTargetAtTime(Math.min(0.28, intensity), now, 0.18);
+    masterCalmGain.gain.setTargetAtTime(Math.min(0.26, intensity), now, 0.18);
     clearTimeout(calmFadeTimeout);
     calmFadeTimeout = setTimeout(() => {
-      if (masterCalmGain && audioCtx && !isNavGliding) masterCalmGain.gain.setTargetAtTime(0.0001, audioCtx.currentTime, 0.65);
+      if (masterCalmGain && audioCtx && !isNavGliding && !isAutoPlaying) {
+        masterCalmGain.gain.setTargetAtTime(0.0001, audioCtx.currentTime, 0.65);
+      }
     }, holdMs);
   }
 
@@ -679,42 +1288,58 @@ body[data-theme="anakin"], body[data-theme="butcher"] { --tva: var(--accent); }
     if (!audioCtx) return;
     try {
       const now = audioCtx.currentTime;
-      ARCS[currentTheme].chime.forEach((n, idx) => {
+      (ARCS[currentTheme]?.chime || [523.25, 659.25, 783.99]).forEach((n, idx) => {
         const osc = audioCtx.createOscillator(), g = audioCtx.createGain();
-        osc.type = 'sine'; osc.frequency.setValueAtTime(n, now + idx * 0.09);
-        g.gain.setValueAtTime(0.0001, now + idx * 0.09); g.gain.linearRampToValueAtTime(0.06, now + idx * 0.09 + 0.06);
-        g.gain.exponentialRampToValueAtTime(0.0001, now + idx * 0.09 + 1.6);
-        osc.connect(g); g.connect(audioCtx.destination); osc.start(now + idx * 0.09); osc.stop(now + idx * 0.09 + 1.7);
+        osc.type = 'sine'; osc.frequency.setValueAtTime(n, now + idx * 0.085);
+        g.gain.setValueAtTime(0.0001, now + idx * 0.085); g.gain.linearRampToValueAtTime(0.055, now + idx * 0.085 + 0.04);
+        g.gain.exponentialRampToValueAtTime(0.0001, now + idx * 0.085 + 1.3);
+        osc.connect(g); g.connect(audioCtx.destination); osc.start(now + idx * 0.085); osc.stop(now + idx * 0.085 + 1.4);
       });
     } catch (e) {}
   }
 
   ['wheel', 'pointerdown', 'keydown', 'touchstart'].forEach(evt => {
-    window.addEventListener(evt, () => { if (isAudioEnabled) initCalmMusicEngine(); }, { once: true, passive: true });
+    window.addEventListener(evt, () => {
+      if (isAudioEnabled) {
+        initCalmMusicEngine();
+        syncPookieBgAudio();
+      }
+    }, { once: true, passive: true });
   });
 
   function setAudioState(enabled) {
     isAudioEnabled = enabled; initCalmMusicEngine();
     audioToggleBtn.textContent = enabled ? '🔊 Audio On' : '🔇 Audio Off';
     audioToggleBtn.classList.toggle('audio-active', enabled);
-    if (isAutoPlaying) { video.muted = !enabled; video.volume = enabled ? 0.9 : 0; }
+    syncPookieBgAudio();
+    if (isAutoPlaying && currentTheme !== 'pookie') { video.muted = !enabled; video.volume = enabled ? 0.9 : 0; }
     else { video.muted = true; if (!enabled && masterCalmGain && audioCtx) masterCalmGain.gain.setTargetAtTime(0.0001, audioCtx.currentTime, 0.15); }
   }
 
   function setAutoPlay(playState) {
     isAutoPlaying = playState; body.classList.toggle('cinema-playing', isAutoPlaying);
+    const hasVideo = currentTheme !== 'pookie' && !!ARCS[currentTheme]?.video;
     if (isAutoPlaying) {
-      if (masterCalmGain && audioCtx) masterCalmGain.gain.setTargetAtTime(0.0001, audioCtx.currentTime, 0.15);
       const maxScroll = Math.max(1, document.documentElement.scrollHeight - window.innerHeight);
-      if (window.scrollY >= maxScroll - 15) { window.scrollTo(0, 0); video.currentTime = 0; }
-      else { video.currentTime = (window.scrollY / maxScroll) * (video.duration || DURATION); }
+      if (window.scrollY >= maxScroll - 15) { window.scrollTo(0, 0); if (hasVideo) video.currentTime = 0; }
+      else if (hasVideo) { video.currentTime = (window.scrollY / maxScroll) * (video.duration || DURATION); }
+
       isAudioEnabled = true; audioToggleBtn.textContent = '🔊 Audio On'; audioToggleBtn.classList.add('audio-active');
-      video.muted = false; video.volume = 0.92; video.play().catch(() => {});
+      syncPookieBgAudio();
+      if (hasVideo) {
+        if (masterCalmGain && audioCtx) masterCalmGain.gain.setTargetAtTime(0.0001, audioCtx.currentTime, 0.15);
+        video.muted = false; video.volume = 0.92; video.play().catch(() => {});
+        $('#hudModeLabel').textContent = 'ORIGINAL VIDEO AUDIO';
+      } else {
+        playSoftNavChime();
+        swellCalmScrollMusic(0.18, 2500);
+        $('#hudModeLabel').textContent = 'POOKIE AUTO GLIDE';
+      }
       autoPlayBtn.textContent = '⏸ Pause Journey'; autoPlayBtn.classList.add('playing');
       heroPlayTrigger.textContent = '⏸ Pause Journey'; heroPlayTrigger.classList.add('playing');
-      $('#hudModeLabel').textContent = 'ORIGINAL VIDEO AUDIO';
     } else {
       video.muted = true; video.pause();
+      if (masterCalmGain && audioCtx) masterCalmGain.gain.setTargetAtTime(0.0001, audioCtx.currentTime, 0.3);
       autoPlayBtn.textContent = '▶ Play Journey'; autoPlayBtn.classList.remove('playing');
       heroPlayTrigger.textContent = '▶ Play with Sound'; heroPlayTrigger.classList.remove('playing');
       $('#hudModeLabel').textContent = 'CALM SCROLL AUDIO';
@@ -733,7 +1358,7 @@ body[data-theme="anakin"], body[data-theme="butcher"] { --tva: var(--accent); }
     const startY = window.scrollY, targetY = Math.max(0, targetEl.getBoundingClientRect().top + window.scrollY - 82);
     const distance = targetY - startY; if (Math.abs(distance) < 8) return;
     const duration = Math.min(2200, Math.max(900, Math.abs(distance) * 0.5)), startTime = performance.now();
-    isNavGliding = true; playSoftNavChime(); swellCalmScrollMusic(0.24, duration + 350);
+    isNavGliding = true; playSoftNavChime(); swellCalmScrollMusic(0.22, duration + 350);
     function easeInOutCubic(t) { return t < 0.5 ? 4 * t * t * t : 1 - Math.pow(-2 * t + 2, 3) / 2; }
     function glideStep(now) {
       const elapsed = now - startTime, progress = Math.min(1, elapsed / duration), eased = easeInOutCubic(progress);
@@ -765,8 +1390,14 @@ body[data-theme="anakin"], body[data-theme="butcher"] { --tva: var(--accent); }
     const pill = arc.pills[idx]; if (!pill) return;
     $$('.tva-pill-btn').forEach((b, i) => b.classList.toggle('active', i === idx));
     $('#tvaTag').textContent = pill.tag; $('#tvaQuote').textContent = pill.quote;
-    const chosenGif = pill.frame || (pill.which === 'contact' ? arc.contactGif : arc.heroGif);
-    window.resolveSmartGif($('#tvaPreviewImg'), chosenGif);
+    let chosenGif = pill.frame;
+    let slot = 'about';
+    if (!chosenGif) {
+      if (pill.which === 'contact') { chosenGif = arc.contactGif; slot = 'contact'; }
+      else if (pill.which === 'hero') { chosenGif = arc.heroGif; slot = 'hero'; }
+      else { chosenGif = arc.aboutGif || arc.heroGif; slot = 'about'; }
+    }
+    window.resolveSmartGif($('#tvaPreviewImg'), chosenGif, slot);
   }
   $$('.tva-pill-btn').forEach(btn => { btn.addEventListener('click', () => { selectPill(Number(btn.dataset.idx)); playSoftNavChime(); }); });
 
@@ -794,7 +1425,7 @@ body[data-theme="anakin"], body[data-theme="butcher"] { --tva: var(--accent); }
   }, { passive: true });
 
   /* ==========================================================================
-     ZERO-LAG CANVAS & THROTTLED VIDEO SCRUB LOOP
+     ANIMATED CANVAS ENGINE (POOKIE DREAMSCAPE + LOKI + ANAKIN + BUTCHER)
      ========================================================================== */
   const canvas = $('#timelineSpineCanvas'), ctx = canvas.getContext('2d');
   let cw = 0, ch = 0, tick = 0;
@@ -807,22 +1438,132 @@ body[data-theme="anakin"], body[data-theme="butcher"] { --tva: var(--accent); }
 
   const strands = Array.from({ length: 12 }, (_, i) => ({ ratio: (i + 0.5) / 12, amp: 36 + (i % 5) * 22, freq: 0.0018 + (i % 3) * 0.0006, speed: 0.01 + (i % 4) * 0.004, phase: i * 1.1, thick: i % 3 === 0 ? 2.4 : 1.1 }));
 
+  // Pookie Dreamscape particles: pastel bokeh, twinkling 4-point sparkles, rising hearts, swaying dotted ribbon threads
+  const pookieBokeh = Array.from({ length: 18 }, (_, i) => ({
+    x: Math.random(), y: Math.random(),
+    r: 28 + Math.random() * 68,
+    vx: (Math.random() - 0.5) * 0.00035,
+    vy: (Math.random() - 0.5) * 0.00035,
+    color: ['255, 182, 206', '209, 196, 233', '255, 224, 178', '178, 223, 219'][i % 4],
+    phase: Math.random() * Math.PI * 2
+  }));
+
+  const pookieSparkles = Array.from({ length: 28 }, () => ({
+    x: Math.random(), y: Math.random(),
+    size: 4 + Math.random() * 6,
+    speed: 0.02 + Math.random() * 0.03,
+    phase: Math.random() * Math.PI * 2,
+    vy: 0.00018 + Math.random() * 0.0003
+  }));
+
+  const pookieHearts = Array.from({ length: 14 }, () => ({
+    x: Math.random(), y: Math.random(),
+    size: 6 + Math.random() * 7,
+    vy: 0.00035 + Math.random() * 0.00045,
+    sway: Math.random() * Math.PI * 2,
+    color: Math.random() > 0.5 ? '244, 143, 177' : '179, 157, 219'
+  }));
+
+  const dprScale = () => cw / Math.max(1, window.innerWidth);
+
+  function drawPookieDreamscape() {
+    const d = dprScale();
+    const velBoost = Math.min(26, Math.abs(scrollVelocity));
+
+    // 1. Floating translucent pastel bokeh circles
+    pookieBokeh.forEach(b => {
+      b.x += b.vx;
+      b.y += b.vy - velBoost * 0.00003;
+      if (b.x < -0.1) b.x = 1.1; if (b.x > 1.1) b.x = -0.1;
+      if (b.y < -0.1) b.y = 1.1; if (b.y > 1.1) b.y = -0.1;
+      const pulse = 0.20 + 0.12 * Math.sin(tick * 0.015 + b.phase);
+      const px = b.x * cw, py = b.y * ch, pr = b.r * d;
+      const g = ctx.createRadialGradient(px, py, 0, px, py, pr);
+      g.addColorStop(0, `rgba(${b.color}, ${pulse})`);
+      g.addColorStop(1, `rgba(${b.color}, 0)`);
+      ctx.fillStyle = g;
+      ctx.beginPath(); ctx.arc(px, py, pr, 0, Math.PI * 2); ctx.fill();
+    });
+
+    // 2. Swaying dotted pink ribbon threads reacting gently to scroll velocity
+    const scrollOffset = window.scrollY * 0.35;
+    ctx.save();
+    ctx.setLineDash([7 * d, 8 * d]);
+    for (let i = 0; i < 4; i++) {
+      const baseX = cw * (0.14 + i * 0.24);
+      ctx.beginPath();
+      for (let s = 0; s <= 18; s++) {
+        const yr = s / 18, y = yr * ch;
+        const wave = Math.sin((y + scrollOffset) * 0.0022 + tick * 0.012 + i * 1.4) * (28 * d + velBoost * 0.9 * d);
+        const x = baseX + wave;
+        if (s === 0) ctx.moveTo(x, y); else ctx.lineTo(x, y);
+      }
+      ctx.strokeStyle = i % 2 === 0 ? 'rgba(240, 98, 146, 0.24)' : 'rgba(179, 157, 219, 0.26)';
+      ctx.lineWidth = 1.8 * d;
+      ctx.stroke();
+    }
+    ctx.restore();
+
+    // 3. Drifting 4-point twinkling sparkles
+    pookieSparkles.forEach(sp => {
+      sp.y -= sp.vy + velBoost * 0.00004;
+      if (sp.y < -0.04) { sp.y = 1.04; sp.x = Math.random(); }
+      const alpha = 0.25 + 0.6 * Math.abs(Math.sin(tick * sp.speed + sp.phase));
+      const x = sp.x * cw, y = sp.y * ch, r = sp.size * d * (0.75 + 0.35 * alpha);
+      ctx.fillStyle = `rgba(240, 98, 146, ${alpha * 0.7})`;
+      ctx.beginPath();
+      ctx.moveTo(x, y - r);
+      ctx.quadraticCurveTo(x, y, x + r, y);
+      ctx.quadraticCurveTo(x, y, x, y + r);
+      ctx.quadraticCurveTo(x, y, x - r, y);
+      ctx.quadraticCurveTo(x, y, x, y - r);
+      ctx.fill();
+    });
+
+    // 4. Gentle rising pastel hearts
+    pookieHearts.forEach(h => {
+      h.y -= h.vy + velBoost * 0.00005;
+      if (h.y < -0.05) { h.y = 1.06; h.x = Math.random(); }
+      const hx = h.x * cw + Math.sin(tick * 0.02 + h.sway) * 14 * d;
+      const hy = h.y * ch;
+      const s = h.size * d;
+      ctx.fillStyle = `rgba(${h.color}, 0.42)`;
+      ctx.beginPath();
+      ctx.moveTo(hx, hy + s * 0.3);
+      ctx.bezierCurveTo(hx, hy - s * 0.3, hx - s, hy - s * 0.3, hx - s, hy + s * 0.25);
+      ctx.bezierCurveTo(hx - s, hy + s * 0.75, hx, hy + s * 1.05, hx, hy + s * 1.25);
+      ctx.bezierCurveTo(hx, hy + s * 1.05, hx + s, hy + s * 0.75, hx + s, hy + s * 0.25);
+      ctx.bezierCurveTo(hx + s, hy - s * 0.3, hx, hy - s * 0.3, hx, hy + s * 0.3);
+      ctx.fill();
+    });
+  }
+
   function animateMasterLoop(nowMs) {
     tick++;
     scrollVelocity *= 0.86;
     const maxScroll = Math.max(1, document.documentElement.scrollHeight - window.innerHeight);
 
     if (isAutoPlaying) {
-      const dur = video.duration || DURATION;
-      if (video.ended || video.currentTime >= dur - 0.15) setAutoPlay(false);
-      else {
-        smoothProgress = video.currentTime / dur;
-        targetProgress = smoothProgress;
-        window.scrollTo(0, smoothProgress * maxScroll);
+      const hasVideo = currentTheme !== 'pookie' && !!ARCS[currentTheme]?.video;
+      if (hasVideo) {
+        const dur = video.duration || DURATION;
+        if (video.ended || video.currentTime >= dur - 0.15) setAutoPlay(false);
+        else {
+          smoothProgress = video.currentTime / dur;
+          targetProgress = smoothProgress;
+          window.scrollTo(0, smoothProgress * maxScroll);
+        }
+      } else {
+        if (window.scrollY >= maxScroll - 3) setAutoPlay(false);
+        else {
+          window.scrollBy(0, 1.9);
+          smoothProgress = Math.min(1, window.scrollY / maxScroll);
+          targetProgress = smoothProgress;
+        }
       }
     } else {
       smoothProgress += (targetProgress - smoothProgress) * 0.16;
-      if (video.readyState >= 2 && !isNaN(video.duration) && !isVideoSeeking && (nowMs - lastVideoSeekMs > 90)) {
+      if (currentTheme !== 'pookie' && video.readyState >= 2 && !isNaN(video.duration) && !isVideoSeeking && (nowMs - lastVideoSeekMs > 90)) {
         const desiredTime = smoothProgress * video.duration;
         if (Math.abs(video.currentTime - desiredTime) > 0.12) {
           lastVideoSeekMs = nowMs;
@@ -836,13 +1577,13 @@ body[data-theme="anakin"], body[data-theme="butcher"] { --tva: var(--accent); }
 
     updateHudAndStage(smoothProgress);
     ctx.clearRect(0, 0, cw, ch);
-    if (currentTheme === 'anakin') drawAnakinForce();
+    if (currentTheme === 'pookie') drawPookieDreamscape();
+    else if (currentTheme === 'anakin') drawAnakinForce();
     else if (currentTheme === 'butcher') drawHomelanderGlare();
     else drawLokiTimeline();
     requestAnimationFrame(animateMasterLoop);
   }
 
-  const dprScale = () => cw / Math.max(1, window.innerWidth);
   const sparks = [];
   function spawnSparks(x, y, count, palette, spread = 1) {
     const d = dprScale();
@@ -921,8 +1662,21 @@ body[data-theme="anakin"], body[data-theme="butcher"] { --tva: var(--accent); }
   }
   requestAnimationFrame(animateMasterLoop);
 
-  /* Theme Switcher Configuration */
+  /* ==========================================================================
+     THEME SWITCHER (ALWAYS BOOTS IN POOKIE & SYNCS localStorage FOR project.html)
+     ========================================================================== */
   const themes = ARCS, themeSelect = $('#themeSelect'); let toastTimer;
+
+  function showThemeToast(msg) {
+    const t = $('#themeToast');
+    if (!t) return;
+    t.textContent = msg;
+    t.classList.add('show');
+    clearTimeout(toastTimer);
+    toastTimer = setTimeout(() => t.classList.remove('show'), 2200);
+  }
+  window.showThemeToast = showThemeToast;
+
   function setTheme(name, announce = true) {
     if (!themes[name]) return;
     if (isAutoPlaying) setAutoPlay(false);
@@ -934,36 +1688,49 @@ body[data-theme="anakin"], body[data-theme="butcher"] { --tva: var(--accent); }
     $('#throneCapA').textContent = arc.capA; $('#throneCapB').textContent = arc.capB;
     $$('.tva-pill-btn').forEach((b, i) => { if (arc.pills[i]) b.textContent = arc.pills[i].label; });
 
-    // Always resolve & display the per-theme GIFs!
-    window.resolveSmartGif($('#heroVillainGif'), arc.heroGif);
-    window.resolveSmartGif($('#contactHeroGif'), arc.contactGif);
+    // Update all 3 section GIFs immediately
+    window.resolveSmartGif($('#heroVillainGif'), arc.heroGif, 'hero');
+    window.resolveSmartGif($('#tvaPreviewImg'), arc.aboutGif || arc.heroGif, 'about');
+    window.resolveSmartGif($('#contactHeroGif'), arc.contactGif, 'contact');
 
-    if (video.getAttribute('src') !== arc.video) {
+    if (name === 'pookie') {
+      video.pause(); video.muted = true;
+    } else if (arc.video && video.getAttribute('src') !== arc.video) {
       video.pause(); video.muted = true;
       if (arc.poster) video.poster = arc.poster; else video.removeAttribute('poster');
       video.src = arc.video; video.load();
     }
+
+    syncPookieBgAudio();
     sparks.length = 0; selectPill(0);
 
-    try { localStorage.setItem('mahavir-theme', name); } catch (e) {}
+    try {
+      localStorage.setItem('mahavir-theme', name);
+      // Sync with project.html theme key (maps 'pookie' -> 'pastel')
+      localStorage.setItem('mk_project_page_theme', name === 'pookie' ? 'pastel' : name);
+    } catch (e) {}
+
     if (announce) {
-      const t = $('#themeToast'); t.textContent = 'Visual identity switched: ' + arc.footer; t.classList.add('show');
-      clearTimeout(toastTimer); toastTimer = setTimeout(() => t.classList.remove('show'), 2100);
+      playSoftNavChime();
+      showThemeToast('Visual identity switched: ' + arc.footer);
     }
   }
   window.applyThemeNow = setTheme;
 
-  try { const saved = localStorage.getItem('mahavir-theme'); if (saved && themes[saved]) setTheme(saved, false); else setTheme('loki', false); } catch (e) {}
-  themeSelect.addEventListener('change', e => setTheme(e.target.value));
+  // Always start in Pookie theme on page load
+  setTheme('pookie', false);
+
+  themeSelect.addEventListener('change', e => setTheme(e.target.value, true));
 
   $('#menuBtn').addEventListener('click', () => $('#navlinks').classList.toggle('open'));
   $('#year').textContent = new Date().getFullYear();
-  const revealObserver = 'IntersectionObserver' in window ? new IntersectionObserver(entries => entries.forEach(e => { if (e.isIntersecting) { e.target.classList.add('visible'); revealObserver.unobserve(e.target); } }), { threshold: .12 }) : null; $$('.reveal').forEach(el => revealObserver ? revealObserver.observe(el) : el.classList.add('visible'));
+  const revealObserver = 'IntersectionObserver' in window ? new IntersectionObserver(entries => entries.forEach(e => { if (e.isIntersecting) { e.target.classList.add('visible'); revealObserver.unobserve(e.target); } }), { threshold: .12 }) : null;
+  $$('.reveal').forEach(el => revealObserver ? revealObserver.observe(el) : el.classList.add('visible'));
 
   // Code Lab
   const editor = $('#codeEditor'), lang = $('#languageSelect'), preview = $('#preview'), status = $('#labStatus');
   const samples = {
-    html: '<main class="card">\n  <p class="eyebrow">HELLO, WORLD</p>\n  <h1>Build <span>something.</span></h1>\n  <p>Change this code, then run it.</p>\n  <button onclick="this.textContent=\'It works! ✓\'">Try me</button>\n</main>\n<style>\n  body{font-family:system-ui;background:#101510;color:#f4f4ed;display:grid;place-items:center;min-height:90vh;margin:0}\n  .card{padding:32px;border:1px solid #354335;border-radius:20px;max-width:380px}\n  h1{font-size:38px;letter-spacing:-2px} span{color:#b7e36b}\n  p{color:#b0b9b0}.eyebrow{font-size:11px;letter-spacing:2px;color:#b7e36b}\n  button{background:#b7e36b;border:0;border-radius:9px;padding:10px 14px;font-weight:bold;cursor:pointer}\n</style>',
+    html: '<main class="card">\n  <p class="eyebrow">HELLO, WORLD 🎀</p>\n  <h1>Build <span>something.</span></h1>\n  <p>Change this code, then run it.</p>\n  <button onclick="this.textContent=\'It works! ✓\'">Try me</button>\n</main>\n<style>\n  body{font-family:system-ui;background:#fff8f0;color:#4a2c3a;display:grid;place-items:center;min-height:90vh;margin:0}\n  .card{padding:32px;border:2px solid #f48fb1;border-radius:22px;max-width:380px;background:#fff}\n  h1{font-size:36px;letter-spacing:-1px} span{color:#f06292}\n  p{color:#8a6573}.eyebrow{font-size:11px;letter-spacing:2px;color:#f06292}\n  button{background:#f06292;color:#fff;border:0;border-radius:10px;padding:10px 16px;font-weight:bold;cursor:pointer}\n</style>',
     css: '<div class="box">\n  <span>CSS EXPERIMENT</span>\n  <h1>Shape the vibe.</h1>\n  <p>Change the CSS below and run it.</p>\n</div>\n<style>\n  body{margin:0;min-height:100vh;display:grid;place-items:center;background:#101510;font-family:system-ui;color:#f4f4ed}\n  .box{padding:35px;border:1px solid #b7e36b;border-radius:24px;background:linear-gradient(140deg,#19251a,#101510);box-shadow:0 20px 70px #b7e36b22}\n  span{color:#b7e36b;font-size:11px;letter-spacing:2px}\n  h1{font-size:40px;letter-spacing:-2px;margin:15px 0}\n</style>',
     js: '<div id="app" style="font:16px system-ui;padding:30px;color:#f4f4ed;background:#101510;min-height:85vh"><p style="color:#b7e36b;letter-spacing:2px;font-size:11px">JAVASCRIPT LAB</p><h1>Counter: <span id="count">0</span></h1><button id="add" style="background:#b7e36b;border:0;padding:10px 14px;border-radius:8px;font-weight:bold;cursor:pointer">Add one +</button><p>Open the editor and change the JavaScript below.</p></div>\n<script>\nlet count = 0;\ndocument.querySelector("#add").addEventListener("click", () => {\n  count++;\n  document.querySelector("#count").textContent = count;\n});\n<\/script>'
   };
@@ -984,12 +1751,12 @@ body[data-theme="anakin"], body[data-theme="butcher"] { --tva: var(--accent); }
 </script>
 
 <!-- ==========================================================================
-     ADMIN STUDIO WITH PER-THEME GIF MANAGER (LOKI, ANAKIN, BUTCHER)
+     UPGRADED ADMIN STUDIO — PER-SECTION GIF CHANGER FOR ALL 4 THEMES
      ========================================================================== -->
 <style>
 .admin-fab { position: fixed; bottom: 20px; right: 20px; z-index: 95; background: rgba(12, 18, 14, 0.92); border: 1.5px solid var(--accent); color: var(--accent); border-radius: 99px; padding: 9px 16px; font: 700 10.5px 'DM Mono', monospace; backdrop-filter: blur(12px); box-shadow: 0 0 25px var(--glow); transition: .2s; }
 .admin-fab:hover { background: var(--accent); color: #080d0a; transform: translateY(-2px); }
-.admin-drawer { position: fixed; top: 0; right: 0; bottom: 0; width: min(500px, 100vw); z-index: 10000; background: #080d0a; border-left: 1.5px solid var(--accent); box-shadow: -20px 0 80px rgba(0,0,0,0.88); padding: 22px; overflow-y: auto; transform: translateX(105%); transition: transform .3s cubic-bezier(.2,.8,.2,1); font-family: Manrope, sans-serif; }
+.admin-drawer { position: fixed; top: 0; right: 0; bottom: 0; width: min(520px, 100vw); z-index: 10000; background: #080d0a; border-left: 1.5px solid var(--accent); box-shadow: -20px 0 80px rgba(0,0,0,0.88); padding: 22px; overflow-y: auto; transform: translateX(105%); transition: transform .3s cubic-bezier(.2,.8,.2,1); font-family: Manrope, sans-serif; }
 .admin-drawer.open { transform: translateX(0); }
 .admin-drawer h3 { margin: 0 0 4px; font-size: 18px; color: var(--accent); }
 .admin-box { border: 1px solid var(--line); border-radius: 14px; padding: 14px; margin-bottom: 16px; background: #0b120e; }
@@ -997,12 +1764,20 @@ body[data-theme="anakin"], body[data-theme="butcher"] { --tva: var(--accent); }
 .admin-field label { display: block; font: 10px 'DM Mono', monospace; color: var(--muted); text-transform: uppercase; margin-bottom: 4px; }
 .admin-field input, .admin-field textarea, .admin-field select { width: 100%; background: #101713; border: 1px solid var(--line); color: var(--text); border-radius: 10px; padding: 8px 10px; font-size: 12px; }
 .admin-field textarea { font-family: 'DM Mono', monospace; min-height: 85px; resize: vertical; }
-.theme-gif-card { border: 1px solid rgba(255,255,255,0.1); border-radius: 11px; padding: 10px; margin-bottom: 10px; background: #101713; }
-.theme-gif-card strong { display: block; font: 700 11px 'DM Mono', monospace; color: var(--accent); margin-bottom: 8px; text-transform: uppercase; }
+.theme-gif-card { border: 1px solid rgba(255,255,255,0.12); border-radius: 12px; padding: 11px; margin-bottom: 10px; background: #101713; }
+.theme-gif-card summary { cursor: pointer; font: 700 11px 'DM Mono', monospace; color: var(--accent); text-transform: uppercase; list-style: none; display: flex; justify-content: space-between; align-items: center; }
+.theme-gif-card summary::after { content: "▾"; font-size: 12px; opacity: 0.7; }
+.theme-gif-card[open] summary { margin-bottom: 10px; }
+.gif-3grid { display: grid; grid-template-columns: 1fr; gap: 9px; }
+.gif-slot-row { display: grid; grid-template-columns: 1fr auto; gap: 6px; align-items: center; }
+.gif-upload-pill { display: inline-flex; align-items: center; padding: 6px 9px; border-radius: 8px; border: 1px dashed var(--accent); font: 600 9.5px 'DM Mono', monospace; color: var(--accent); cursor: pointer; white-space: nowrap; }
+.gif-upload-pill:hover { background: var(--accent); color: #fff; }
 .admin-item-list { display: flex; flex-direction: column; gap: 8px; margin: 12px 0; }
 .admin-item-row { display: flex; justify-content: space-between; align-items: center; padding: 9px 12px; background: #101713; border: 1px solid var(--line); border-radius: 10px; font-size: 12px; }
 .try-in-lab-btn { margin-top: 12px; display: inline-flex; align-items: center; gap: 6px; background: color-mix(in srgb, var(--accent) 14%, transparent); border: 1px solid var(--accent); color: var(--accent); border-radius: 8px; padding: 6px 11px; font: 700 10px 'DM Mono', monospace; text-transform: uppercase; transition: .2s; }
 .try-in-lab-btn:hover { background: var(--accent); color: #080d0a; }
+.embed-check-row { display: flex; align-items: center; gap: 8px; margin: 10px 0 12px; font: 11px 'DM Mono', monospace; color: var(--muted); }
+.embed-check-row input { width: auto; accent-color: var(--accent); }
 </style>
 
 <button class="admin-fab" id="adminToggleBtn" title="Shortcut: Ctrl + Shift + A">⚙ Admin Studio</button>
@@ -1011,67 +1786,140 @@ body[data-theme="anakin"], body[data-theme="butcher"] { --tva: var(--accent); }
   <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:14px">
     <div>
       <h3>MK // ADMIN STUDIO</h3>
-      <span class="mono muted" style="font-size:10px">Per-Theme GIFs, Homepage Text, Projects & HTML Export</span>
+      <span class="mono muted" style="font-size:10px">Per-Section GIFs (All 4 Themes), Text, Projects &amp; HTML Export</span>
     </div>
     <button class="btn btn-quiet" id="closeAdminBtn" style="padding:6px 10px">✕</button>
   </div>
 
-  <!-- SECTION A: PER-THEME GIF MANAGER (LOKI, ANAKIN, BUTCHER) -->
+  <!-- SECTION A: PER-THEME SECTION GIF MANAGER (POOKIE, LOKI, ANAKIN, BUTCHER) -->
   <div class="admin-box">
-    <div class="eyebrow" style="margin-bottom:10px">01 / Per-Theme GIFs (Each Mode Has Its Own GIFs)</div>
+    <div class="eyebrow" style="margin-bottom:10px">01 / Per-Theme Section GIFs (Hero, About, Contact)</div>
 
-    <!-- 01 LOKI GIFS -->
-    <div class="theme-gif-card">
-      <strong>🟢 01 / Loki Mode GIFs</strong>
-      <div style="display:grid;grid-template-columns:1fr 1fr;gap:8px">
+    <label class="embed-check-row">
+      <input type="checkbox" id="embedGifsBase64Check">
+      <span>Embed uploaded GIFs inside HTML (base64)</span>
+    </label>
+
+    <!-- 01 POOKIE GIFS & AUDIO -->
+    <details class="theme-gif-card" open>
+      <summary style="color:#f06292">🎀 01 / Pookie Mode GIFs &amp; Audio</summary>
+      <div class="gif-3grid">
         <div class="admin-field" style="margin:0">
-          <label>Homepage GIF</label>
-          <input type="text" id="gif_loki_hero" value="Loki-villan.gif">
-          <input type="file" data-target="gif_loki_hero" accept="image/*" style="margin-top:4px;font-size:9.5px">
+          <label>Hero Section GIF</label>
+          <div class="gif-slot-row">
+            <input type="text" id="gif_pookie_hero" value="pookie-hero.gif">
+            <label class="gif-upload-pill">Upload<input type="file" data-target="gif_pookie_hero" accept="image/*" style="display:none"></label>
+          </div>
         </div>
         <div class="admin-field" style="margin:0">
-          <label>Contact Finale GIF</label>
-          <input type="text" id="gif_loki_contact" value="Loki-hero.gif">
-          <input type="file" data-target="gif_loki_contact" accept="image/*" style="margin-top:4px;font-size:9.5px">
+          <label>About Section GIF</label>
+          <div class="gif-slot-row">
+            <input type="text" id="gif_pookie_about" value="pookie-about.gif">
+            <label class="gif-upload-pill">Upload<input type="file" data-target="gif_pookie_about" accept="image/*" style="display:none"></label>
+          </div>
+        </div>
+        <div class="admin-field" style="margin:0">
+          <label>Contact Section GIF</label>
+          <div class="gif-slot-row">
+            <input type="text" id="gif_pookie_contact" value="pookie-contact.gif">
+            <label class="gif-upload-pill">Upload<input type="file" data-target="gif_pookie_contact" accept="image/*" style="display:none"></label>
+          </div>
+        </div>
+        <div class="admin-field" style="margin:0">
+          <label>Pookie Background Audio (.mp3 / .mp4)</label>
+          <div class="gif-slot-row">
+            <input type="text" id="pookie_bg_audio_name" value="pookie-bg.mp3" readonly>
+            <label class="gif-upload-pill">Test File<input type="file" id="pookieAudioFileInput" accept="audio/*,video/mp4" style="display:none"></label>
+          </div>
         </div>
       </div>
-    </div>
+    </details>
 
-    <!-- 02 ANAKIN GIFS -->
-    <div class="theme-gif-card">
-      <strong style="color:#4aa8ff">🔵 02 / Anakin Mode GIFs</strong>
-      <div style="display:grid;grid-template-columns:1fr 1fr;gap:8px">
+    <!-- 02 LOKI GIFS -->
+    <details class="theme-gif-card">
+      <summary style="color:#9ccc65">🟢 02 / Loki Mode GIFs</summary>
+      <div class="gif-3grid">
         <div class="admin-field" style="margin:0">
-          <label>Homepage GIF</label>
-          <input type="text" id="gif_anakin_hero" value="anakin-gif.gif">
-          <input type="file" data-target="gif_anakin_hero" accept="image/*" style="margin-top:4px;font-size:9.5px">
+          <label>Hero Section GIF</label>
+          <div class="gif-slot-row">
+            <input type="text" id="gif_loki_hero" value="Loki-villan.gif">
+            <label class="gif-upload-pill">Upload<input type="file" data-target="gif_loki_hero" accept="image/*" style="display:none"></label>
+          </div>
         </div>
         <div class="admin-field" style="margin:0">
-          <label>Contact Finale GIF</label>
-          <input type="text" id="gif_anakin_contact" value="anakin-gif.gif">
-          <input type="file" data-target="gif_anakin_contact" accept="image/*" style="margin-top:4px;font-size:9.5px">
+          <label>About Section GIF</label>
+          <div class="gif-slot-row">
+            <input type="text" id="gif_loki_about" value="Loki-villan.gif">
+            <label class="gif-upload-pill">Upload<input type="file" data-target="gif_loki_about" accept="image/*" style="display:none"></label>
+          </div>
+        </div>
+        <div class="admin-field" style="margin:0">
+          <label>Contact Section GIF</label>
+          <div class="gif-slot-row">
+            <input type="text" id="gif_loki_contact" value="Loki-hero.gif">
+            <label class="gif-upload-pill">Upload<input type="file" data-target="gif_loki_contact" accept="image/*" style="display:none"></label>
+          </div>
         </div>
       </div>
-    </div>
+    </details>
 
-    <!-- 03 BUTCHER GIFS -->
-    <div class="theme-gif-card">
-      <strong style="color:#ff2e1f">🔴 03 / Butcher × Homelander GIFs</strong>
-      <div style="display:grid;grid-template-columns:1fr 1fr;gap:8px">
+    <!-- 03 ANAKIN GIFS -->
+    <details class="theme-gif-card">
+      <summary style="color:#4aa8ff">🔵 03 / Anakin Mode GIFs</summary>
+      <div class="gif-3grid">
         <div class="admin-field" style="margin:0">
-          <label>Homepage GIF</label>
-          <input type="text" id="gif_butcher_hero" value="butcher-gif.gif">
-          <input type="file" data-target="gif_butcher_hero" accept="image/*" style="margin-top:4px;font-size:9.5px">
+          <label>Hero Section GIF</label>
+          <div class="gif-slot-row">
+            <input type="text" id="gif_anakin_hero" value="anakin-gif.gif">
+            <label class="gif-upload-pill">Upload<input type="file" data-target="gif_anakin_hero" accept="image/*" style="display:none"></label>
+          </div>
         </div>
         <div class="admin-field" style="margin:0">
-          <label>Contact Finale GIF</label>
-          <input type="text" id="gif_butcher_contact" value="butcher-gif.gif">
-          <input type="file" data-target="gif_butcher_contact" accept="image/*" style="margin-top:4px;font-size:9.5px">
+          <label>About Section GIF</label>
+          <div class="gif-slot-row">
+            <input type="text" id="gif_anakin_about" value="anakin-gif.gif">
+            <label class="gif-upload-pill">Upload<input type="file" data-target="gif_anakin_about" accept="image/*" style="display:none"></label>
+          </div>
+        </div>
+        <div class="admin-field" style="margin:0">
+          <label>Contact Section GIF</label>
+          <div class="gif-slot-row">
+            <input type="text" id="gif_anakin_contact" value="anakin-hero.gif">
+            <label class="gif-upload-pill">Upload<input type="file" data-target="gif_anakin_contact" accept="image/*" style="display:none"></label>
+          </div>
         </div>
       </div>
-    </div>
+    </details>
 
-    <div class="eyebrow" style="margin:12px 0 8px">Homepage Text</div>
+    <!-- 04 BUTCHER GIFS -->
+    <details class="theme-gif-card">
+      <summary style="color:#ff2e1f">🔴 04 / Butcher × Homelander GIFs</summary>
+      <div class="gif-3grid">
+        <div class="admin-field" style="margin:0">
+          <label>Hero Section GIF</label>
+          <div class="gif-slot-row">
+            <input type="text" id="gif_butcher_hero" value="butcher-gif.gif">
+            <label class="gif-upload-pill">Upload<input type="file" data-target="gif_butcher_hero" accept="image/*" style="display:none"></label>
+          </div>
+        </div>
+        <div class="admin-field" style="margin:0">
+          <label>About Section GIF</label>
+          <div class="gif-slot-row">
+            <input type="text" id="gif_butcher_about" value="butcher-gif.gif">
+            <label class="gif-upload-pill">Upload<input type="file" data-target="gif_butcher_about" accept="image/*" style="display:none"></label>
+          </div>
+        </div>
+        <div class="admin-field" style="margin:0">
+          <label>Contact Section GIF</label>
+          <div class="gif-slot-row">
+            <input type="text" id="gif_butcher_contact" value="butcher-gif.gif">
+            <label class="gif-upload-pill">Upload<input type="file" data-target="gif_butcher_contact" accept="image/*" style="display:none"></label>
+          </div>
+        </div>
+      </div>
+    </details>
+
+    <div class="eyebrow" style="margin:14px 0 8px">Homepage Text</div>
     <div class="admin-field">
       <label>Homepage Eyebrow</label>
       <input type="text" id="heroEyebrowInput" placeholder="Student · Developer in progress">
@@ -1084,7 +1932,7 @@ body[data-theme="anakin"], body[data-theme="butcher"] { --tva: var(--accent); }
       <label>Homepage Bio</label>
       <textarea id="heroBioInput" style="min-height:60px"></textarea>
     </div>
-    <button class="btn btn-primary" id="applyHeroChangesBtn" style="width:100%;padding:10px">✓ Apply All GIFs & Text Live</button>
+    <button class="btn btn-primary" id="applyHeroChangesBtn" style="width:100%;padding:10px">✓ Apply All GIFs &amp; Text Live</button>
   </div>
 
   <!-- SECTION B: ADD / EDIT PROJECT CARDS -->
@@ -1092,7 +1940,7 @@ body[data-theme="anakin"], body[data-theme="butcher"] { --tva: var(--accent); }
     <div class="eyebrow" style="margin-bottom:10px">02 / Add or Update Project Card</div>
     <input type="hidden" id="editIndex" value="-1">
     <div class="admin-field"><label>Project Title</label><input type="text" id="pTitle" placeholder="e.g., Matrix Multiplication Visualizer"></div>
-    <div class="admin-field"><label>Status Pill & Category</label><input type="text" id="pPill" placeholder="e.g., Interactive · DSA"></div>
+    <div class="admin-field"><label>Status Pill &amp; Category</label><input type="text" id="pPill" placeholder="e.g., Interactive · DSA"></div>
     <div class="admin-field"><label>Short Description</label><input type="text" id="pDesc" placeholder="What does this build do?"></div>
     <div class="admin-field"><label>Tags (comma separated)</label><input type="text" id="pTags" placeholder="HTML, CSS, JavaScript, DSA"></div>
     <div class="admin-field">
@@ -1111,11 +1959,11 @@ body[data-theme="anakin"], body[data-theme="butcher"] { --tva: var(--accent); }
 
   <!-- SECTION C: EXPORT / DOWNLOAD NEW HTML FILE -->
   <div class="admin-box" style="border-color:var(--accent)">
-    <div class="eyebrow" style="margin-bottom:10px">03 / Download New HTML File or Sync GitHub</div>
+    <div class="eyebrow" style="margin-bottom:10px">03 / Download Updated index.html File</div>
     <button class="btn btn-primary" id="downloadHtmlBtn" style="width:100%;padding:12px;margin-bottom:12px;font-size:13px">
       ⬇ Download Updated index.html File
     </button>
-    <div class="admin-field"><label>GitHub Repo (username/repo)</label><input type="text" id="ghRepo" placeholder="mahavirkumar/mahavir-portfolio"></div>
+    <div class="admin-field"><label>GitHub Repo (username/repo)</label><input type="text" id="ghRepo" placeholder="coder-mahi/coder-mahi.github.io"></div>
     <div class="admin-field"><label>GitHub Personal Access Token</label><input type="password" id="ghToken" placeholder="ghp_xxxxxxxxxxxxxxxxxxxx"></div>
     <button class="btn btn-quiet" id="publishGithubBtn" style="width:100%;padding:10px">🚀 Publish directly to GitHub Pages</button>
     <p class="mono muted" style="font-size:9.5px;margin:8px 0 0" id="publishStatus">Ready to export or publish.</p>
@@ -1128,37 +1976,46 @@ body[data-theme="anakin"], body[data-theme="butcher"] { --tva: var(--accent); }
   const $$ = s => document.querySelectorAll(s);
   const projectsContainer = document.querySelector('#projects .projects');
   const drawer = $('#adminDrawer');
-
-  // Purge old stuck base64 cache so fresh filenames load cleanly
-  try {
-    localStorage.removeItem('mk_portfolio_cms_data');
-  } catch (e) {}
+  const THEME_KEYS = ['pookie', 'loki', 'anakin', 'butcher'];
 
   const DEFAULT_PROJECTS = window.BAKED_PROJECTS || [
-    { title: "Portfolio / Character Arc Engine", pill: "Narrative UI", desc: "A personal home on the web with a scroll-scrubbed Loki timeline, ambient synth audio, and a live code playground.", tags: ["HTML", "CSS", "GSAP"], lang: "html", code: "<main style='font-family:system-ui;background:#080d0a;color:#f1f5ee;padding:28px;border-radius:16px'>\n  <h2 style='color:#b7e36b;margin:0'>Loki Arc Engine</h2>\n  <p>Scroll-reactive timeline active.</p>\n</main>" },
+    { title: "Portfolio / Multi-Theme Engine", pill: "Narrative UI", desc: "A personal home on the web with Pookie pastel scrapbook mode, scroll-scrubbed timelines, ambient synth audio, and a live code playground.", tags: ["HTML", "CSS", "GSAP"], lang: "html", code: "<main style='font-family:system-ui;background:#fff8f0;color:#4a2c3a;padding:28px;border-radius:16px'>\n  <h2 style='color:#f06292;margin:0'>Pookie Portfolio Engine 🎀</h2>\n  <p>Pastel dreamscape + 4 themes active.</p>\n</main>" },
     { title: "DSA Matrix & Algorithm Log", pill: "In progress", desc: "Interactive algorithm demos and C++/JS problem-solving patterns with side-by-side execution.", tags: ["DSA", "Algorithms", "JavaScript"], lang: "js", code: "// Matrix Transpose Demo\nconst matrix = [[1, 2, 3], [4, 5, 6]];\nconst transpose = m => m[0].map((_, i) => m.map(r => r[i]));\nconsole.log('Original:', JSON.stringify(matrix));\nconsole.log('Transposed:', JSON.stringify(transpose(matrix)));" }
   ];
 
+  const DEFAULT_THEME_GIFS = {
+    pookie: { heroGif: 'pookie-hero.gif', aboutGif: 'pookie-about.gif', contactGif: 'pookie-contact.gif' },
+    loki: { heroGif: 'Loki-villan.gif', aboutGif: 'Loki-villan.gif', contactGif: 'Loki-hero.gif' },
+    anakin: { heroGif: 'anakin-gif.gif', aboutGif: 'anakin-gif.gif', contactGif: 'anakin-hero.gif' },
+    butcher: { heroGif: 'butcher-gif.gif', aboutGif: 'butcher-gif.gif', contactGif: 'butcher-gif.gif' }
+  };
+
   let portfolioData = {
     hero: window.BAKED_HERO || null,
-    themeGifs: window.BAKED_THEME_GIFS || {
-      loki: { heroGif: 'Loki-villan.gif', contactGif: 'Loki-hero.gif' },
-      anakin: { heroGif: 'anakin-gif.gif', contactGif: 'anakin-gif.gif' },
-      butcher: { heroGif: 'butcher-gif.gif', contactGif: 'butcher-gif.gif' }
-    },
+    themeGifs: JSON.parse(JSON.stringify(window.BAKED_THEME_GIFS || DEFAULT_THEME_GIFS)),
     projects: [...DEFAULT_PROJECTS]
   };
 
   const blobPreviewMap = {};
 
+  function ensureThemeGifDefaults() {
+    if (!portfolioData.themeGifs) portfolioData.themeGifs = {};
+    THEME_KEYS.forEach(k => {
+      portfolioData.themeGifs[k] = Object.assign({}, DEFAULT_THEME_GIFS[k], portfolioData.themeGifs[k] || {});
+    });
+  }
+
   function syncInputsFromState() {
+    ensureThemeGifDefaults();
     const tg = portfolioData.themeGifs;
-    $('#gif_loki_hero').value = tg.loki?.heroGif || 'Loki-villan.gif';
-    $('#gif_loki_contact').value = tg.loki?.contactGif || 'Loki-hero.gif';
-    $('#gif_anakin_hero').value = tg.anakin?.heroGif || 'anakin-gif.gif';
-    $('#gif_anakin_contact').value = tg.anakin?.contactGif || 'anakin-gif.gif';
-    $('#gif_butcher_hero').value = tg.butcher?.heroGif || 'butcher-gif.gif';
-    $('#gif_butcher_contact').value = tg.butcher?.contactGif || 'butcher-gif.gif';
+    THEME_KEYS.forEach(k => {
+      const hEl = $(`#gif_${k}_hero`);
+      const aEl = $(`#gif_${k}_about`);
+      const cEl = $(`#gif_${k}_contact`);
+      if (hEl) hEl.value = tg[k].heroGif || DEFAULT_THEME_GIFS[k].heroGif;
+      if (aEl) aEl.value = tg[k].aboutGif || DEFAULT_THEME_GIFS[k].aboutGif;
+      if (cEl) cEl.value = tg[k].contactGif || DEFAULT_THEME_GIFS[k].contactGif;
+    });
 
     $('#heroEyebrowInput').value = $('#heroEyebrowText')?.textContent.trim() || '';
     $('#heroTitleInput').value = $('#heroTitle')?.innerHTML.trim() || '';
@@ -1166,11 +2023,13 @@ body[data-theme="anakin"], body[data-theme="butcher"] { --tva: var(--accent); }
   }
 
   function applyAllGifsAndHeroToDOM() {
+    ensureThemeGifDefaults();
     const tg = portfolioData.themeGifs;
     if (window.ARCS_REF && tg) {
-      ['loki', 'anakin', 'butcher'].forEach(k => {
+      THEME_KEYS.forEach(k => {
         if (window.ARCS_REF[k] && tg[k]) {
           window.ARCS_REF[k].heroGif = blobPreviewMap[`${k}_hero`] || tg[k].heroGif;
+          window.ARCS_REF[k].aboutGif = blobPreviewMap[`${k}_about`] || tg[k].aboutGif;
           window.ARCS_REF[k].contactGif = blobPreviewMap[`${k}_contact`] || tg[k].contactGif;
         }
       });
@@ -1183,38 +2042,66 @@ body[data-theme="anakin"], body[data-theme="butcher"] { --tva: var(--accent); }
       if (h.bio && $('#heroBio')) $('#heroBio').innerHTML = h.bio;
     }
 
-    const activeTheme = document.body.dataset.theme || 'loki';
+    const activeTheme = document.body.dataset.theme || 'pookie';
     const arc = window.ARCS_REF && window.ARCS_REF[activeTheme];
     if (arc) {
-      window.resolveSmartGif($('#heroVillainGif'), arc.heroGif);
-      window.resolveSmartGif($('#contactHeroGif'), arc.contactGif);
-      window.resolveSmartGif($('#tvaPreviewImg'), arc.heroGif); } }    $$('input[type="file"][data-target]').forEach(fileInput => {
+      window.resolveSmartGif($('#heroVillainGif'), arc.heroGif, 'hero');
+      window.resolveSmartGif($('#tvaPreviewImg'), arc.aboutGif || arc.heroGif, 'about');
+      window.resolveSmartGif($('#contactHeroGif'), arc.contactGif, 'contact');
+    }
+  }
+
+  // Handle local Pookie Background Audio file picker
+  const pookieAudioInput = $('#pookieAudioFileInput');
+  if (pookieAudioInput) {
+    pookieAudioInput.addEventListener('change', e => {
+      const f = e.target.files && e.target.files[0];
+      if (!f) return;
+      const audioEl = $('#pookieBgAudio');
+      if (audioEl) {
+        audioEl.src = URL.createObjectURL(f);
+        audioEl.load();
+        if ($('#pookie_bg_audio_name')) $('#pookie_bg_audio_name').value = f.name;
+        if (window.syncPookieBgAudio) window.syncPookieBgAudio();
+        if (window.showThemeToast) window.showThemeToast(`♪ Loaded Pookie audio: ${f.name}`);
+      }
+    });
+  }
+
+  // Handle local GIF upload per section (supports live preview + optional base64 embedding)
+  $$('input[type="file"][data-target]').forEach(fileInput => {
     fileInput.addEventListener('change', e => {
       const f = e.target.files && e.target.files[0];
       if (!f) return;
       const targetId = fileInput.dataset.target;
-      $('#' + targetId).value = f.name;
       const key = targetId.replace('gif_', '');
-      blobPreviewMap[key] = URL.createObjectURL(f);
-      $('#applyHeroChangesBtn').click();
+      const shouldEmbed = $('#embedGifsBase64Check')?.checked;
+
+      if (shouldEmbed) {
+        const reader = new FileReader();
+        reader.onload = () => {
+          $('#' + targetId).value = reader.result;
+          blobPreviewMap[key] = reader.result;
+          $('#applyHeroChangesBtn').click();
+        };
+        reader.readAsDataURL(f);
+      } else {
+        $('#' + targetId).value = f.name;
+        blobPreviewMap[key] = URL.createObjectURL(f);
+        $('#applyHeroChangesBtn').click();
+      }
     });
   });
 
   $('#applyHeroChangesBtn').addEventListener('click', () => {
-    portfolioData.themeGifs = {
-      loki: {
-        heroGif: $('#gif_loki_hero').value.trim() || 'Loki-villan.gif',
-        contactGif: $('#gif_loki_contact').value.trim() || 'Loki-hero.gif'
-      },
-      anakin: {
-        heroGif: $('#gif_anakin_hero').value.trim() || 'anakin-gif.gif',
-        contactGif: $('#gif_anakin_contact').value.trim() || 'anakin-gif.gif'
-      },
-      butcher: {
-        heroGif: $('#gif_butcher_hero').value.trim() || 'butcher-gif.gif',
-        contactGif: $('#gif_butcher_contact').value.trim() || 'butcher-gif.gif'
-      }
-    };
+    ensureThemeGifDefaults();
+    THEME_KEYS.forEach(k => {
+      portfolioData.themeGifs[k] = {
+        heroGif: $(`#gif_${k}_hero`).value.trim() || DEFAULT_THEME_GIFS[k].heroGif,
+        aboutGif: $(`#gif_${k}_about`).value.trim() || DEFAULT_THEME_GIFS[k].aboutGif,
+        contactGif: $(`#gif_${k}_contact`).value.trim() || DEFAULT_THEME_GIFS[k].contactGif
+      };
+    });
 
     portfolioData.hero = {
       eyebrow: $('#heroEyebrowInput').value.trim(),
@@ -1223,20 +2110,20 @@ body[data-theme="anakin"], body[data-theme="butcher"] { --tva: var(--accent); }
     };
 
     applyAllGifsAndHeroToDOM();
-    try { localStorage.setItem('mk_portfolio_cms_data_v3', JSON.stringify(portfolioData)); } catch (e) {}
+    try { localStorage.setItem('mk_portfolio_cms_data_v4', JSON.stringify(portfolioData)); } catch (e) {}
 
-    const toast = $('#themeToast');
-    if (toast) {
-      toast.textContent = '✓ All Theme GIFs & Homepage updated live!';
-      toast.classList.add('show');
-      setTimeout(() => toast.classList.remove('show'), 2200);
+    if (window.showThemeToast) {
+      window.showThemeToast('✓ All 4 Theme GIFs & Homepage updated live!');
     }
   });
 
-  async function loadPortfolioData() {
+  function loadPortfolioData() {
     try {
-      const saved = localStorage.getItem('mk_portfolio_cms_data_v3');
-      if (saved) portfolioData = JSON.parse(saved);
+      const saved = localStorage.getItem('mk_portfolio_cms_data_v4');
+      if (saved) {
+        const parsed = JSON.parse(saved);
+        if (parsed) portfolioData = Object.assign(portfolioData, parsed);
+      }
     } catch (e) {}
     syncInputsFromState();
     applyAllGifsAndHeroToDOM();
@@ -1311,7 +2198,7 @@ body[data-theme="anakin"], body[data-theme="butcher"] { --tva: var(--accent); }
       b.addEventListener('click', () => {
         const idx = Number(b.dataset.del);
         portfolioData.projects.splice(idx, 1);
-        try { localStorage.setItem('mk_portfolio_cms_data_v3', JSON.stringify(portfolioData)); } catch (e) {}
+        try { localStorage.setItem('mk_portfolio_cms_data_v4', JSON.stringify(portfolioData)); } catch (e) {}
         renderProjectsOnPage();
         renderAdminList();
       });
@@ -1319,7 +2206,12 @@ body[data-theme="anakin"], body[data-theme="butcher"] { --tva: var(--accent); }
   }
 
   $('#saveProjectLocalBtn').addEventListener('click', () => {
-    const title = $('#pTitle').value.trim(); if (!title) return alert('Please enter a project title');
+    const title = $('#pTitle').value.trim();
+    if (!title) {
+      if (window.showThemeToast) window.showThemeToast('Please enter a project title first.');
+      $('#pTitle').focus();
+      return;
+    }
     const item = {
       title,
       pill: $('#pPill').value.trim() || 'Experiment',
@@ -1331,9 +2223,10 @@ body[data-theme="anakin"], body[data-theme="butcher"] { --tva: var(--accent); }
     const editIdx = Number($('#editIndex').value);
     if (editIdx >= 0) { portfolioData.projects[editIdx] = item; $('#editIndex').value = -1; }
     else { portfolioData.projects.push(item); }
-    try { localStorage.setItem('mk_portfolio_cms_data_v3', JSON.stringify(portfolioData)); } catch (e) {}
+    try { localStorage.setItem('mk_portfolio_cms_data_v4', JSON.stringify(portfolioData)); } catch (e) {}
     renderProjectsOnPage(); renderAdminList();
     $('#pTitle').value = ''; $('#pPill').value = ''; $('#pDesc').value = ''; $('#pTags').value = ''; $('#pCode').value = '';
+    if (window.showThemeToast) window.showThemeToast('✓ Project saved!');
   });
 
   $('#testInLabBtn').addEventListener('click', () => {
@@ -1344,16 +2237,21 @@ body[data-theme="anakin"], body[data-theme="butcher"] { --tva: var(--accent); }
     $('#applyHeroChangesBtn').click();
 
     const cleanArcs = JSON.parse(JSON.stringify(window.ARCS_REF));
-    ['loki', 'anakin', 'butcher'].forEach(k => {
+    THEME_KEYS.forEach(k => {
       if (cleanArcs[k] && portfolioData.themeGifs[k]) {
         cleanArcs[k].heroGif = portfolioData.themeGifs[k].heroGif;
+        cleanArcs[k].aboutGif = portfolioData.themeGifs[k].aboutGif;
         cleanArcs[k].contactGif = portfolioData.themeGifs[k].contactGif;
       }
     });
 
     const clone = document.documentElement.cloneNode(true);
+    const cloneBody = clone.querySelector('body');
+    if (cloneBody) cloneBody.setAttribute('data-theme', 'pookie');
+
     const cloneDrawer = clone.querySelector('#adminDrawer');
     if (cloneDrawer) cloneDrawer.classList.remove('open');
+
     const cloneLoader = clone.querySelector('#loom-loader');
     if (cloneLoader) {
       cloneLoader.classList.remove('loom-blast');
@@ -1367,11 +2265,12 @@ body[data-theme="anakin"], body[data-theme="butcher"] { --tva: var(--accent); }
       bakedScript.id = 'bakedCmsState';
       clone.querySelector('head').appendChild(bakedScript);
     }
+    const safe = obj => JSON.stringify(obj).replace(/<\/script>/gi, '<\\/script>');
     bakedScript.textContent =
-      `window.BAKED_HERO = ${JSON.stringify(portfolioData.hero || null)};\n` +
-      `window.BAKED_THEME_GIFS = ${JSON.stringify(portfolioData.themeGifs || {})};\n` +
-      `window.BAKED_PROJECTS = ${JSON.stringify(portfolioData.projects || [])};\n` +
-      `window.CUSTOM_ARCS = ${JSON.stringify(cleanArcs)};`;
+      `\nwindow.BAKED_HERO = ${safe(portfolioData.hero || null)};\n` +
+      `window.BAKED_THEME_GIFS = ${safe(portfolioData.themeGifs || {})};\n` +
+      `window.BAKED_PROJECTS = ${safe(portfolioData.projects || [])};\n` +
+      `window.CUSTOM_ARCS = ${safe(cleanArcs)};\n`;
 
     const fullHtml = '<!doctype html>\n' + clone.outerHTML;
     const blob = new Blob([fullHtml], { type: 'text/html;charset=utf-8' });
@@ -1383,7 +2282,7 @@ body[data-theme="anakin"], body[data-theme="butcher"] { --tva: var(--accent); }
     a.click();
     a.remove();
     URL.revokeObjectURL(url);
-    $('#publishStatus').textContent = '✓ Downloaded updated index.html with all 3 Theme GIFs baked in!';
+    $('#publishStatus').textContent = '✓ Downloaded updated index.html with all 4 themes & 12 section GIFs baked in!';
     $('#publishStatus').style.color = 'var(--accent)';
   });
 
