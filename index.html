@@ -9,7 +9,6 @@
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Cinzel:wght@600;700;800&family=DM+Mono:wght@400;500&family=Fredoka:wght@500;600;700&family=Manrope:wght@400;500;600;700;800&display=swap" rel="stylesheet">
-<link rel="preload" href="loki-arc.mp4" as="video" type="video/mp4">
 <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/gsap.min.js"></script>
 <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/ScrollTrigger.min.js"></script>
 
@@ -621,7 +620,7 @@ body[data-theme="pookie"] .contact-card h2 { font-family: 'Fredoka', Manrope, sa
 
 <!-- 1. PERSISTENT CINEMA VIDEO STAGE + ANIMATED CANVAS -->
 <div class="cinema-stage" aria-hidden="true">
-  <video id="bgVideo" src="loki-arc.mp4" poster="frames/poster.jpg" preload="auto" playsinline loop muted></video>
+  <video id="bgVideo" src="loki-arc.mp4" poster="frames/poster.jpg" preload="none" playsinline loop muted></video>
   <div class="cinema-color-wash"></div>
   <canvas id="timelineSpineCanvas"></canvas>
 </div>
@@ -1002,8 +1001,14 @@ body[data-theme="pookie"] .contact-card h2 { font-family: 'Fredoka', Manrope, sa
         }, 220);
       }, 140);
     };
-    if (document.readyState === 'complete') finishLoader();
-    else window.addEventListener('load', finishLoader, { once: true });
+    if (document.readyState === 'complete' || document.readyState === 'interactive') {
+      setTimeout(finishLoader, 450);
+    } else {
+      document.addEventListener('DOMContentLoaded', () => setTimeout(finishLoader, 450), { once: true });
+      window.addEventListener('load', finishLoader, { once: true });
+    }
+    // Hard safety fallback: never hang on slow/missing images or video
+    setTimeout(finishLoader, 2200);
   }
 
   if (window.gsap && window.ScrollTrigger) gsap.registerPlugin(ScrollTrigger);
