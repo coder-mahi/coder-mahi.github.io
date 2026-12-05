@@ -15,7 +15,7 @@
 <!-- Baked CMS State (auto-updated when you click "Download Updated index.html") -->
 <script id="bakedCmsState">
 window.BAKED_HERO = {"eyebrow":"Student · Developer in progress","title":"Hello, I'm<br><span class=\"accent\">Mahavir</span> Kumar<span style=\"color:var(--muted)\">.</span>","bio":"Student at RRSDCE, currently focused on <strong style=\"color:var(--text)\">Data Structures &amp; Algorithms</strong> and development. I’m learning by building, breaking things, and making them better."};
-window.BAKED_THEME_GIFS = {"pookie":{"heroGif":"5k.jpg","aboutGif":"Me.gif","contactGif":"Eye.gif"},"loki":{"heroGif":"Loki-villan.gif","aboutGif":"Loki-villan.gif","contactGif":"Loki-hero.gif"},"anakin":{"heroGif":"anakin-gif.gif","aboutGif":"anakin-gif.gif","contactGif":"anakin-hero.gif"},"butcher":{"heroGif":"butcher-gif.gif","aboutGif":"butcher-gif.gif","contactGif":"butcher-gif.gif"}};
+window.BAKED_THEME_GIFS = {"pookie":{"heroGif":"5k.jpg","aboutGif":"Me.gif","contactGif":"Eye.gif"},"loki":{"heroGif":"Loki-villan.gif","aboutGif":"Loki-villan.gif","contactGif":"Loki-hero.gif"},"anakin":{"heroGif":"anakin-gif.gif","aboutGif":"anakin-gif.gif","contactGif":"anakin-gif.gif"},"butcher":{"heroGif":"butcher-gif.gif","aboutGif":"butcher-gif.gif","contactGif":"butcher-gif.gif"}};
 window.BAKED_PROJECTS = [];
 window.BAKED_POOKIE_AUDIO = "pookie-bg.mp3";
 </script>
@@ -620,7 +620,7 @@ body[data-theme="pookie"] .contact-card h2 { font-family: 'Fredoka', Manrope, sa
 
 <!-- 1. PERSISTENT CINEMA VIDEO STAGE + ANIMATED CANVAS -->
 <div class="cinema-stage" aria-hidden="true">
-  <video id="bgVideo" src="loki-arc.mp4" poster="frames/poster.jpg" preload="none" playsinline loop muted></video>
+  <video id="bgVideo" preload="metadata" playsinline loop muted></video>
   <div class="cinema-color-wash"></div>
   <canvas id="timelineSpineCanvas"></canvas>
 </div>
@@ -1173,7 +1173,7 @@ body[data-theme="pookie"] .contact-card h2 { font-family: 'Fredoka', Manrope, sa
       chime: [523.25, 659.25, 783.99, 1046.50]
     },
     loki: {
-      video: 'loki-arc.mp4', poster: 'frames/poster.jpg',
+      video: 'loki-arc.mp4', poster: '',
       heroGif: 'Loki-villan.gif', aboutGif: 'Loki-villan.gif', contactGif: 'Loki-hero.gif',
       chapters: [
         { end: 0.20, act: 'ACT I // NEW YORK 2012', state: 'THE GOD OF MISCHIEF', quote: '"Now, the Battle of New York City. You versus those self-righteous Avengers."', tint: '#38bdf8' },
@@ -1194,8 +1194,8 @@ body[data-theme="pookie"] .contact-card h2 { font-family: 'Fredoka', Manrope, sa
       chime: [293.66, 440.00, 587.33, 659.25]
     },
     anakin: {
-      video: 'https://hebbkx1anhila5yf.public.blob.vercel-storage.com/anakin-ha755g5anbpBTxmj9bVKC2RuMiiKH3.webm',
-      heroGif: 'anakin-gif.gif', aboutGif: 'anakin-gif.gif', contactGif: 'anakin-hero.gif',
+      video: 'anakin.webm',
+      heroGif: 'anakin-gif.gif', aboutGif: 'anakin-gif.gif', contactGif: 'anakin-gif.gif',
       chapters: [
         { end: 0.20, act: 'ACT I // TATOOINE', state: 'THE CHOSEN ONE', quote: '"I\'m a person, and my name is Anakin."', tint: '#4aa8ff' },
         { end: 0.42, act: 'ACT II // THE CLONE WARS', state: 'THE HERO WITH NO FEAR', quote: '"This is where the fun begins."', tint: '#60a5fa' },
@@ -1215,7 +1215,7 @@ body[data-theme="pookie"] .contact-card h2 { font-family: 'Fredoka', Manrope, sa
       chime: [220.00, 329.63, 440.00, 466.16]
     },
     butcher: {
-      video: 'https://hebbkx1anhila5yf.public.blob.vercel-storage.com/Butcher-q5CWAEauScDGCaYqEdNpYzn6G0EwJX.webm',
+      video: 'Butcher.webm',
       heroGif: 'butcher-gif.gif', aboutGif: 'butcher-gif.gif', contactGif: 'butcher-gif.gif',
       chapters: [
         { end: 0.20, act: 'ACT I // VOUGHT TOWER', state: 'THE SEVEN', quote: '"You guys are the real heroes."', tint: '#2f6bff' },
@@ -1269,19 +1269,24 @@ body[data-theme="pookie"] .contact-card h2 { font-family: 'Fredoka', Manrope, sa
   window.setPookieAudioSource = function(filenameOrBlob, isTempBlob = false) {
     if (!pookieBgAudio) return;
     pookieAudioErrorNotified = false;
-    pookieBgAudio.pause();
     const srcTag = $('#pookieAudioSrc');
     if (isTempBlob) {
+      if (pookieBgAudio.getAttribute('src') === filenameOrBlob) return;
+      pookieBgAudio.pause();
       pookieBgAudio.src = filenameOrBlob;
+      pookieBgAudio.load();
     } else {
       const cleanName = (filenameOrBlob || 'pookie-bg.mp3').trim() || 'pookie-bg.mp3';
+      const curSrc = srcTag ? srcTag.getAttribute('src') : pookieBgAudio.getAttribute('src');
+      if (!pookieBgAudio.getAttribute('src') && curSrc === cleanName && pookieBgAudio.readyState > 0) return;
+      pookieBgAudio.pause();
       pookieBgAudio.removeAttribute('src');
       if (srcTag) {
         srcTag.setAttribute('src', cleanName);
         srcTag.setAttribute('type', cleanName.toLowerCase().endsWith('.mp4') ? 'video/mp4' : 'audio/mpeg');
       }
+      pookieBgAudio.load();
     }
-    pookieBgAudio.load();
   };
 
   if (pookieBgAudio) {
@@ -1778,10 +1783,16 @@ body[data-theme="pookie"] .contact-card h2 { font-family: 'Fredoka', Manrope, sa
     if (name === 'pookie') {
       video.pause(); video.muted = true;
       pookieAudioUnlocked = false;
-    } else if (arc.video && video.getAttribute('src') !== arc.video) {
-      video.pause(); video.muted = true;
-      if (arc.poster) video.poster = arc.poster; else video.removeAttribute('poster');
-      video.src = arc.video; video.load();
+    } else if (arc.video) {
+      if (video.getAttribute('src') !== arc.video || video.readyState === 0) {
+        video.pause(); video.muted = true;
+        if (arc.poster) video.poster = arc.poster; else video.removeAttribute('poster');
+        video.setAttribute('src', arc.video);
+        video.preload = 'auto';
+        video.load();
+      }
+      // Prime first frame so video is immediately visible
+      video.play().then(() => { if (!isAutoPlaying) video.pause(); }).catch(() => {});
     }
 
     syncPookieBgAudio(announce);
@@ -2069,7 +2080,7 @@ body[data-theme="pookie"] .contact-card h2 { font-family: 'Fredoka', Manrope, sa
   const DEFAULT_THEME_GIFS = {
     pookie: { heroGif: '5k.jpg', aboutGif: 'Me.gif', contactGif: 'Eye.gif' },
     loki: { heroGif: 'Loki-villan.gif', aboutGif: 'Loki-villan.gif', contactGif: 'Loki-hero.gif' },
-    anakin: { heroGif: 'anakin-gif.gif', aboutGif: 'anakin-gif.gif', contactGif: 'anakin-hero.gif' },
+    anakin: { heroGif: 'anakin-gif.gif', aboutGif: 'anakin-gif.gif', contactGif: 'anakin-gif.gif' },
     butcher: { heroGif: 'butcher-gif.gif', aboutGif: 'butcher-gif.gif', contactGif: 'butcher-gif.gif' }
   };
 
