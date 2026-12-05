@@ -585,12 +585,23 @@ body[data-theme="pookie"] .contact-card h2 { font-family: 'Fredoka', Manrope, sa
 @media(max-width: 760px) {
   .wrap { width: min(100% - 28px, var(--max)); }
   .section { padding: 78px 0; }
-  .navlinks { display: none; position: absolute; top: 62px; left: 0; right: 0; padding: 15px; background: var(--panel2); border: 1px solid var(--line); border-radius: 16px; flex-direction: column; gap: 14px; align-items: flex-start; }
+  .nav { flex-wrap: wrap; padding: 8px 10px; gap: 8px; position: relative; }
+  .brand { font-size: 12px; gap: 7px; }
+  .brand-mark { width: 28px; height: 28px; }
+  .nav-right { gap: 5px; flex-wrap: wrap; justify-content: flex-end; max-width: 100%; }
+  .nav-ctrl-btn { padding: 6px 8px; font-size: 9.5px; border-radius: 10px; }
+  .theme-select { padding: 6px 8px; font-size: 9.5px; max-width: 112px; border-radius: 10px; }
+  .navlinks { display: none; position: absolute; top: calc(100% + 8px); left: 0; right: 0; padding: 15px; background: var(--panel2); border: 1.5px solid var(--line); border-radius: 16px; flex-direction: column; gap: 14px; align-items: flex-start; z-index: 120; box-shadow: var(--shadow); }
   .navlinks.open { display: flex; }
   .nav-projects-bow { display: none !important; }
-  .menu-btn { display: block; }
+  .menu-btn { display: inline-flex; align-items: center; justify-content: center; padding: 6px 9px; font-size: 14px; }
   .projects, .lab-grid { grid-template-columns: 1fr; }
   .arc-hud { width: calc(100% - 24px); left: 12px; right: 12px; bottom: 10px; }
+}
+@media(max-width: 480px) {
+  .brand > span:last-child { display: none; }
+  .nav-ctrl-btn { padding: 6px 7px; font-size: 9px; }
+  .theme-select { max-width: 96px; font-size: 9px; }
 }
 </style>
 </head>
@@ -759,6 +770,7 @@ body[data-theme="pookie"] .contact-card h2 { font-family: 'Fredoka', Manrope, sa
         </svg>
         Projects
       </a>
+      <a href="games.html" title="Open Multiplayer Game Box">Games 🎮</a>
       <a href="#lab" data-nav-scroll="#lab">Code lab</a>
       <a href="#contact" data-nav-scroll="#contact">Contact</a>
     </div>
@@ -2152,7 +2164,7 @@ body[data-theme="pookie"] .contact-card h2 { font-family: 'Fredoka', Manrope, sa
 
       portfolioData.pookieAudio = f.name;
       if ($('#pookie_bg_audio_name')) $('#pookie_bg_audio_name').value = f.name;
-      try { localStorage.setItem('mk_portfolio_cms_data_v4', JSON.stringify(portfolioData)); } catch (err) {}
+      /* Session-only preview: download & upload index.html to GitHub to publish */
 
       if (window.setPookieAudioSource) window.setPookieAudioSource(pookieAudioBlobUrl, true);
       if (window.syncPookieBgAudio) window.syncPookieBgAudio(true);
@@ -2211,7 +2223,7 @@ body[data-theme="pookie"] .contact-card h2 { font-family: 'Fredoka', Manrope, sa
 
     applyAllGifsAndHeroToDOM();
     if (window.syncPookieBgAudio) window.syncPookieBgAudio(true);
-    try { localStorage.setItem('mk_portfolio_cms_data_v4', JSON.stringify(portfolioData)); } catch (e) {}
+    /* Session-only preview: download & upload index.html to GitHub to publish */
 
     if (window.showThemeToast) {
       window.showThemeToast('✓ All 4 Theme GIFs, Audio & Homepage updated live!');
@@ -2219,13 +2231,8 @@ body[data-theme="pookie"] .contact-card h2 { font-family: 'Fredoka', Manrope, sa
   });
 
   function loadPortfolioData() {
-    try {
-      const saved = localStorage.getItem('mk_portfolio_cms_data_v4');
-      if (saved) {
-        const parsed = JSON.parse(saved);
-        if (parsed) portfolioData = Object.assign(portfolioData, parsed);
-      }
-    } catch (e) {}
+    // Always load strictly from GitHub-baked state; clear any old cached local edits
+    try { localStorage.removeItem('mk_portfolio_cms_data_v4'); } catch (e) {}
     syncInputsFromState();
     applyAllGifsAndHeroToDOM();
     renderProjectsOnPage();
@@ -2299,7 +2306,7 @@ body[data-theme="pookie"] .contact-card h2 { font-family: 'Fredoka', Manrope, sa
       b.addEventListener('click', () => {
         const idx = Number(b.dataset.del);
         portfolioData.projects.splice(idx, 1);
-        try { localStorage.setItem('mk_portfolio_cms_data_v4', JSON.stringify(portfolioData)); } catch (e) {}
+        /* Session-only preview: download & upload index.html to GitHub to publish */
         renderProjectsOnPage();
         renderAdminList();
       });
@@ -2324,7 +2331,7 @@ body[data-theme="pookie"] .contact-card h2 { font-family: 'Fredoka', Manrope, sa
     const editIdx = Number($('#editIndex').value);
     if (editIdx >= 0) { portfolioData.projects[editIdx] = item; $('#editIndex').value = -1; }
     else { portfolioData.projects.push(item); }
-    try { localStorage.setItem('mk_portfolio_cms_data_v4', JSON.stringify(portfolioData)); } catch (e) {}
+    /* Session-only preview: download & upload index.html to GitHub to publish */
     renderProjectsOnPage(); renderAdminList();
     $('#pTitle').value = ''; $('#pPill').value = ''; $('#pDesc').value = ''; $('#pTags').value = ''; $('#pCode').value = '';
     if (window.showThemeToast) window.showThemeToast('✓ Project saved!');

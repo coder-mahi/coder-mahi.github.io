@@ -1,0 +1,1000 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="theme-color" content="#FFF8EE">
+<meta name="description" content="Mahavir Kumar — Serverless Multiplayer Game Box & Custom HTML5 Game Arcade.">
+<title>Mahavir Kumar — Multiplayer Game Box</title>
+
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=DM+Mono:wght@400;500&family=Fredoka:wght@500;600;700&family=Quicksand:wght@500;600;700&display=swap" rel="stylesheet">
+
+<!-- =========================================================================
+     BAKED GAMES DATA (Single-File Editable Block)
+     Click "Download Updated games.html" in Game Studio to save permanently!
+     ========================================================================= -->
+<script id="bakedGamesData">
+window.BAKED_GAMES = [
+  {
+    "id": "builtin-ttt",
+    "type": "builtin",
+    "builtinKey": "ttt",
+    "title": "Tic-Tac-Toe Blitz",
+    "desc": "Real-time P2P multiplayer Tic-Tac-Toe with an unbeatable/smart AI Bot mode for instant solo play.",
+    "tags": ["Multiplayer", "Bot AI", "P2P"],
+    "icon": "⭕",
+    "code": ""
+  },
+  {
+    "id": "builtin-reaction",
+    "type": "builtin",
+    "builtinKey": "reaction",
+    "title": "Neon Reaction Duel",
+    "desc": "Wait for the neon flash and tap first! Compete live against friends in your room or race the Reflex Bot.",
+    "tags": ["Multiplayer", "Reflex", "Bot AI"],
+    "icon": "⚡",
+    "code": ""
+  },
+  {
+    "id": "custom-snake",
+    "type": "html",
+    "title": "Mini Neon Snake",
+    "desc": "Classic arcade snake playable right inside the Game Box. Upload your own HTML5 games anytime!",
+    "tags": ["HTML5", "Arcade", "Solo"],
+    "icon": "🐍",
+    "code": "<!doctype html><html><head><style>body{margin:0;background:#110d14;color:#fff;font-family:monospace;display:flex;flex-direction:column;align-items:center;justify-content:center;height:100vh}canvas{border:2px solid #f08cae;border-radius:12px;background:#1b1420;box-shadow:0 0 24px rgba(240,140,174,.35)}h3{margin:0 0 10px;color:#f08cae}</style></head><body><h3>SNAKE · SCORE: <span id='s'>0</span> (Arrow Keys / WASD)</h3><canvas id='c' width='320' height='320'></canvas><script>const c=document.getElementById('c'),x=c.getContext('2d'),g=16;let sn=[{x:8,y:8}],d={x:1,y:0},f={x:12,y:8},sc=0;addEventListener('keydown',e=>{const k=e.key.toLowerCase();if((k==='arrowup'||k==='w')&&d.y===0)d={x:0,y:-1};if((k==='arrowdown'||k==='s')&&d.y===0)d={x:0,y:1};if((k==='arrowleft'||k==='a')&&d.x===0)d={x:-1,y:0};if((k==='arrowright'||k==='d')&&d.x===0)d={x:1,y:0};});setInterval(()=>{const h={x:(sn[0].x+d.x+20)%20,y:(sn[0].y+d.y+20)%20};if(sn.some(p=>p.x===h.x&&p.y===h.y)){sn=[{x:8,y:8}];sc=0;document.getElementById('s').textContent=0;return;}sn.unshift(h);if(h.x===f.x&&h.y===f.y){sc++;document.getElementById('s').textContent=sc;f={x:Math.random()*20|0,y:Math.random()*20|0};}else sn.pop();x.clearRect(0,0,320,320);x.fillStyle='#80cbc4';x.fillRect(f.x*g+2,f.y*g+2,g-4,g-4);sn.forEach((p,i)=>{x.fillStyle=i?'#f8bbd0':'#f08cae';x.fillRect(p.x*g+1,p.y*g+1,g-2,g-2);});},110);<\/script></body></html>"
+  }
+];
+window.BAKED_POOKIE_AUDIO = "pookie-bg.mp3";
+</script>
+
+<style>
+:root {
+  --bg: #FFF8EE;
+  --bg-blob-1: #FADCD9;
+  --bg-blob-2: #FCE4EC;
+  --surface: rgba(255, 255, 255, 0.82);
+  --surface-solid: #FFFFFF;
+  --surface-alt: #FFF3F6;
+  --text: #5D3A46;
+  --text-muted: #8E6A76;
+  --border: rgba(93, 58, 70, 0.16);
+  --outline: #5D3A46;
+  --accent: #F08CAE;
+  --accent-2: #B39DDB;
+  --accent-3: #80CBC4;
+  --badge-mk: #D4F097;
+  --badge-mk-text: #3A4D21;
+  --nav-bg: rgba(255, 250, 245, 0.82);
+  --nav-border: rgba(255, 255, 255, 0.9);
+  --nav-shadow: 0 10px 32px rgba(93, 58, 70, 0.10);
+  --play-grad: linear-gradient(135deg, #FDE2EA 0%, #E7E0FA 100%);
+  --play-glow: rgba(179, 157, 219, 0.42);
+  --card-shadow: 0 14px 32px rgba(93, 58, 70, 0.11);
+}
+
+body[data-theme="loki"] {
+  --bg: #040705; --bg-blob-1: rgba(183,227,107,0.12); --bg-blob-2: rgba(56,189,248,0.08);
+  --surface: rgba(11,17,13,0.86); --surface-solid: #0D1510; --surface-alt: #132017;
+  --text: #F1F5EE; --text-muted: #9DA99E; --border: rgba(183,227,107,0.28); --outline: #B7E36B;
+  --accent: #B7E36B; --accent-2: #D8B86A; --accent-3: #38BDF8;
+  --badge-mk: #B7E36B; --badge-mk-text: #0B100D;
+  --nav-bg: rgba(8,12,10,0.86); --nav-border: rgba(183,227,107,0.24); --nav-shadow: 0 12px 40px rgba(0,0,0,0.6);
+  --play-grad: linear-gradient(135deg,#B7E36B,#84CC16); --play-glow: rgba(183,227,107,0.3);
+  --card-shadow: 0 18px 46px rgba(0,0,0,0.65);
+}
+
+body[data-theme="anakin"] {
+  --bg: #06060C; --bg-blob-1: rgba(74,168,255,0.14); --bg-blob-2: rgba(255,59,70,0.14);
+  --surface: rgba(12,11,22,0.88); --surface-solid: #111020; --surface-alt: #19162E;
+  --text: #F2F1F8; --text-muted: #A29FB5; --border: rgba(255,59,70,0.3); --outline: #FF3B46;
+  --accent: #FF3B46; --accent-2: #4AA8FF; --accent-3: #8B5CF6;
+  --badge-mk: #FF3B46; --badge-mk-text: #FFFFFF;
+  --nav-bg: rgba(10,9,20,0.88); --nav-border: rgba(74,168,255,0.28); --nav-shadow: 0 12px 40px rgba(0,0,0,0.65);
+  --play-grad: linear-gradient(135deg,#4AA8FF,#FF3B46); --play-glow: rgba(255,59,70,0.35);
+  --card-shadow: 0 18px 46px rgba(0,0,0,0.7);
+}
+
+body[data-theme="butcher"] {
+  --bg: #070708; --bg-blob-1: rgba(255,46,31,0.14); --bg-blob-2: rgba(232,196,106,0.10);
+  --surface: rgba(16,14,16,0.9); --surface-solid: #151215; --surface-alt: #211B1E;
+  --text: #F6F2EC; --text-muted: #A8A19C; --border: rgba(255,46,31,0.3); --outline: #FF2E1F;
+  --accent: #FF2E1F; --accent-2: #E8C46A; --accent-3: #2F6BFF;
+  --badge-mk: #FF2E1F; --badge-mk-text: #FFFFFF;
+  --nav-bg: rgba(14,12,14,0.9); --nav-border: rgba(255,46,31,0.26); --nav-shadow: 0 12px 40px rgba(0,0,0,0.7);
+  --play-grad: linear-gradient(135deg,#FF2E1F,#E8C46A); --play-glow: rgba(255,46,31,0.35);
+  --card-shadow: 0 18px 46px rgba(0,0,0,0.75);
+}
+
+*, *::before, *::after { box-sizing: border-box; }
+body {
+  margin: 0; min-height: 100vh; background: var(--bg); color: var(--text);
+  font-family: 'Quicksand', system-ui, sans-serif; line-height: 1.5; overflow-x: hidden;
+  transition: background 0.35s, color 0.3s;
+}
+a { color: inherit; text-decoration: none; }
+button, input, textarea, select { font: inherit; }
+button { cursor: pointer; }
+.mono { font-family: 'DM Mono', monospace; }
+
+/* Backdrop Blobs */
+.bg-blobs { position: fixed; inset: 0; pointer-events: none; z-index: 0; overflow: hidden; }
+.blob { position: absolute; border-radius: 50%; filter: blur(4px); }
+.blob-1 { width: 34vw; height: 34vw; max-width: 420px; max-height: 420px; top: -110px; left: -90px; background: var(--bg-blob-1); }
+.blob-2 { width: 32vw; height: 32vw; max-width: 400px; max-height: 400px; bottom: -110px; right: -90px; background: var(--bg-blob-2); }
+
+/* Navbar (Mobile-Fixed) */
+.nav-shell { position: fixed; top: 14px; left: 0; right: 0; z-index: 60; padding: 0 12px; pointer-events: none; }
+.navbar {
+  pointer-events: auto; max-width: 1220px; margin: 0 auto; background: var(--nav-bg);
+  backdrop-filter: blur(18px); border: 1.5px solid var(--nav-border); border-radius: 26px;
+  padding: 9px 14px; box-shadow: var(--nav-shadow); display: flex; align-items: center;
+  justify-content: space-between; gap: 12px; position: relative;
+}
+.brand { display: inline-flex; align-items: center; gap: 9px; font-family: 'Fredoka', sans-serif; font-weight: 700; font-size: 14px; white-space: nowrap; }
+.brand-badge {
+  width: 32px; height: 32px; border-radius: 10px; overflow: hidden; border: 1.5px solid var(--accent);
+  background: var(--badge-mk); color: var(--badge-mk-text); display: grid; place-items: center; font-size: 12px; flex-shrink: 0;
+}
+.nav-links { display: flex; align-items: center; gap: 20px; font-family: 'DM Mono', monospace; font-size: 11px; text-transform: uppercase; color: var(--text-muted); }
+.nav-links a { position: relative; padding: 6px 2px; white-space: nowrap; }
+.nav-links a:hover, .nav-links a.active { color: var(--text); font-weight: 700; }
+.nav-links a.active::after { content: ""; position: absolute; left: -2px; right: -2px; bottom: -1px; border-bottom: 2px dashed var(--accent); }
+.nav-active-bow { position: absolute; top: -13px; left: 50%; transform: translateX(-50%); width: 22px; height: 15px; pointer-events: none; }
+.nav-controls { display: flex; align-items: center; gap: 6px; }
+.nav-btn {
+  display: inline-flex; align-items: center; gap: 5px; padding: 7px 11px; border-radius: 14px;
+  border: 1.5px solid var(--border); background: var(--surface-solid); color: var(--text);
+  font-family: 'DM Mono', monospace; font-size: 10.5px; text-transform: uppercase; white-space: nowrap;
+}
+.nav-btn:hover { border-color: var(--accent); }
+.theme-select {
+  background: var(--surface-solid); color: var(--text); border: 1.5px solid var(--border);
+  border-radius: 14px; padding: 7px 10px; font-family: 'DM Mono', monospace; font-size: 10.5px; max-width: 155px;
+}
+.menu-toggle {
+  display: none; background: var(--surface-solid); border: 1.5px solid var(--border);
+  color: var(--text); border-radius: 10px; padding: 6px 10px; font-size: 15px;
+}
+
+@media (max-width: 860px) {
+  .navbar { flex-wrap: wrap; padding: 8px 10px; gap: 8px; }
+  .nav-controls { gap: 5px; flex-wrap: wrap; justify-content: flex-end; }
+  .nav-links {
+    display: none; position: absolute; top: calc(100% + 8px); left: 0; right: 0;
+    flex-direction: column; align-items: flex-start; gap: 14px; padding: 16px 18px;
+    background: var(--surface-solid); border: 1.5px solid var(--border); border-radius: 18px;
+    box-shadow: var(--card-shadow); z-index: 120;
+  }
+  .nav-links.open { display: flex; }
+  .nav-active-bow { display: none; }
+  .menu-toggle { display: inline-flex; }
+}
+@media (max-width: 520px) {
+  .brand-name { display: none; }
+  .nav-btn .btn-label { display: none; }
+  .theme-select { max-width: 100px; font-size: 9.5px; padding: 6px; }
+}
+
+/* Main Layout */
+.page-main { position: relative; z-index: 5; max-width: 1200px; margin: 0 auto; padding: 106px 18px 110px; }
+.hero-bar { text-align: center; margin-bottom: 26px; }
+.hero-bar h1 { margin: 0; font-family: 'Fredoka', sans-serif; font-size: clamp(34px, 5vw, 54px); letter-spacing: 0.03em; }
+.hero-bar p { margin: 8px auto 0; max-width: 600px; color: var(--text-muted); font-weight: 600; font-size: 14px; }
+
+/* Lobby + Profile + Chat Top Grid */
+.hub-grid { display: grid; grid-template-columns: 1.15fr 0.85fr; gap: 18px; margin-bottom: 28px; }
+@media (max-width: 860px) { .hub-grid { grid-template-columns: 1fr; } }
+
+.panel {
+  background: var(--surface); backdrop-filter: blur(14px); border: 1.5px solid var(--border);
+  border-radius: 22px; padding: 18px; box-shadow: var(--card-shadow);
+}
+.panel-title {
+  display: flex; align-items: center; justify-content: space-between; gap: 8px;
+  font-family: 'DM Mono', monospace; font-size: 11px; text-transform: uppercase;
+  color: var(--accent); font-weight: 700; margin-bottom: 12px;
+}
+
+.row-flex { display: flex; gap: 8px; flex-wrap: wrap; align-items: center; }
+.input-box {
+  flex: 1; min-width: 110px; padding: 9px 12px; border-radius: 12px;
+  border: 1.5px solid var(--border); background: var(--surface-solid); color: var(--text);
+  font-size: 13px; outline: none;
+}
+.input-box:focus { border-color: var(--accent); }
+.btn {
+  display: inline-flex; align-items: center; justify-content: center; gap: 6px;
+  padding: 9px 14px; border-radius: 12px; border: 1.5px solid var(--border);
+  background: var(--surface-solid); color: var(--text); font-family: 'Fredoka', sans-serif;
+  font-size: 13.5px; font-weight: 600; transition: 0.18s;
+}
+.btn:hover { transform: translateY(-2px); border-color: var(--accent); }
+.btn-primary { background: var(--accent); color: #fff; border-color: var(--accent); }
+body[data-theme="loki"] .btn-primary { color: #0B100D; }
+
+.status-badge {
+  display: inline-flex; align-items: center; gap: 6px; padding: 4px 10px; border-radius: 99px;
+  background: var(--surface-alt); border: 1px solid var(--border); font-family: 'DM Mono', monospace; font-size: 10.5px;
+}
+.dot-live { width: 8px; height: 8px; border-radius: 50%; background: #22c55e; box-shadow: 0 0 8px #22c55e; }
+.dot-idle { width: 8px; height: 8px; border-radius: 50%; background: var(--accent); }
+
+.peers-strip { display: flex; gap: 8px; flex-wrap: wrap; margin-top: 12px; }
+.peer-chip {
+  display: inline-flex; align-items: center; gap: 6px; padding: 5px 10px; border-radius: 99px;
+  background: var(--surface-solid); border: 1.5px solid var(--border); font-size: 12px; font-weight: 700;
+}
+
+/* Chat Box (G / L Toggle) */
+.chat-tabs { display: flex; gap: 6px; }
+.chat-tab {
+  padding: 4px 10px; border-radius: 99px; border: 1.5px solid var(--border);
+  background: var(--surface-solid); color: var(--text-muted); font-family: 'DM Mono', monospace; font-size: 10.5px; font-weight: 700;
+}
+.chat-tab.active { background: var(--accent); color: #fff; border-color: var(--accent); }
+body[data-theme="loki"] .chat-tab.active { color: #0B100D; }
+.chat-log {
+  height: 150px; overflow-y: auto; padding: 10px; border-radius: 14px;
+  background: var(--surface-solid); border: 1.5px solid var(--border); margin-bottom: 10px;
+  font-size: 12.5px; display: flex; flex-direction: column; gap: 6px;
+}
+.chat-msg { line-height: 1.35; word-break: break-word; }
+.chat-msg .who { font-weight: 700; color: var(--accent); margin-right: 6px; }
+.chat-msg.sys { color: var(--text-muted); font-family: 'DM Mono', monospace; font-size: 11px; }
+
+/* Games Grid */
+.games-head { display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap; gap: 12px; margin-bottom: 16px; }
+.games-head h2 { margin: 0; font-family: 'Fredoka', sans-serif; font-size: 24px; }
+.games-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(280px, 1fr)); gap: 16px; }
+.game-card {
+  background: var(--surface); border: 2px solid var(--border); border-radius: 22px;
+  padding: 18px; box-shadow: var(--card-shadow); display: flex; flex-direction: column; gap: 10px;
+  transition: transform 0.2s, border-color 0.2s;
+}
+.game-card:hover { transform: translateY(-5px); border-color: var(--accent); }
+.game-icon {
+  width: 54px; height: 54px; border-radius: 16px; background: var(--surface-alt);
+  border: 1.5px solid var(--border); display: grid; place-items: center; font-size: 28px;
+}
+.game-card h3 { margin: 0; font-family: 'Fredoka', sans-serif; font-size: 20px; }
+.game-card p { margin: 0; font-size: 13px; color: var(--text-muted); flex: 1; }
+.tags { display: flex; gap: 6px; flex-wrap: wrap; }
+.tag {
+  padding: 3px 8px; border-radius: 99px; background: var(--surface-solid);
+  border: 1px solid var(--border); font-family: 'DM Mono', monospace; font-size: 10px;
+}
+
+/* Game Play Modal */
+.modal-backdrop {
+  position: fixed; inset: 0; z-index: 120; background: rgba(20, 14, 22, 0.72);
+  backdrop-filter: blur(8px); display: none; align-items: center; justify-content: center; padding: 14px;
+}
+.modal-backdrop.open { display: flex; }
+.game-modal {
+  width: min(820px, 100%); max-height: 92vh; background: var(--surface-solid);
+  border: 2.5px solid var(--outline); border-radius: 24px; overflow: hidden;
+  display: flex; flex-direction: column; box-shadow: 0 24px 70px rgba(0,0,0,0.45);
+}
+.modal-head {
+  padding: 14px 18px; background: var(--surface-alt); border-bottom: 1.5px solid var(--border);
+  display: flex; justify-content: space-between; align-items: center; gap: 10px;
+}
+.modal-head h2 { margin: 0; font-family: 'Fredoka', sans-serif; font-size: 20px; }
+.modal-stage { padding: 20px; overflow-y: auto; flex: 1; display: flex; flex-direction: column; align-items: center; gap: 14px; }
+
+/* Built-in Tic-Tac-Toe */
+.ttt-board { display: grid; grid-template-columns: repeat(3, 86px); gap: 10px; }
+.ttt-cell {
+  width: 86px; height: 86px; border-radius: 16px; border: 2px solid var(--border);
+  background: var(--surface-alt); color: var(--text); font-family: 'Fredoka', sans-serif;
+  font-size: 36px; font-weight: 700; display: grid; place-items: center;
+}
+.ttt-cell:hover:not(:disabled) { border-color: var(--accent); transform: scale(1.03); }
+
+/* Built-in Reaction Duel */
+.react-pad {
+  width: min(360px, 100%); height: 180px; border-radius: 22px; border: 2.5px solid var(--outline);
+  display: grid; place-items: center; font-family: 'Fredoka', sans-serif; font-size: 22px;
+  font-weight: 700; cursor: pointer; user-select: none; transition: background 0.15s;
+}
+.react-wait { background: #f59e0b; color: #111; }
+.react-go { background: #22c55e; color: #111; box-shadow: 0 0 35px rgba(34,197,94,0.6); }
+.react-idle { background: var(--surface-alt); color: var(--text); }
+
+/* Custom HTML Game Iframe */
+.custom-game-frame { width: 100%; height: 420px; border: 2px solid var(--border); border-radius: 16px; background: #111; }
+
+/* Studio Drawer (+ Add Game & Export) */
+.drawer-backdrop { position: fixed; inset: 0; z-index: 100; background: rgba(20,14,22,0.45); display: none; }
+.drawer-backdrop.open { display: block; }
+.studio-drawer {
+  position: fixed; top: 0; right: 0; bottom: 0; width: min(460px, 100vw); z-index: 110;
+  background: var(--surface-solid); border-left: 2.5px solid var(--outline); padding: 20px;
+  overflow-y: auto; transform: translateX(105%); transition: transform 0.28s ease;
+}
+.studio-drawer.open { transform: translateX(0); }
+.field { margin-bottom: 12px; }
+.field label { display: block; font-family: 'DM Mono', monospace; font-size: 10.5px; color: var(--text-muted); margin-bottom: 4px; }
+.field input, .field textarea {
+  width: 100%; padding: 9px 11px; border-radius: 12px; border: 1.5px solid var(--border);
+  background: var(--surface-alt); color: var(--text); font-size: 12.5px;
+}
+.field textarea { font-family: 'DM Mono', monospace; min-height: 110px; }
+
+.fab-add {
+  position: fixed; right: 20px; bottom: 20px; z-index: 70; padding: 12px 18px; border-radius: 99px;
+  border: 2px solid var(--outline); background: var(--accent); color: #fff;
+  font-family: 'Fredoka', sans-serif; font-size: 14px; font-weight: 600; box-shadow: 0 10px 26px rgba(0,0,0,0.22);
+}
+body[data-theme="loki"] .fab-add { color: #0B100D; }
+
+.toast {
+  position: fixed; left: 50%; bottom: 22px; transform: translateX(-50%) translateY(20px);
+  z-index: 200; padding: 9px 16px; border-radius: 99px; background: var(--outline); color: #fff;
+  font-family: 'DM Mono', monospace; font-size: 11px; opacity: 0; pointer-events: none; transition: 0.25s;
+}
+body[data-theme="loki"] .toast { color: #0B100D; }
+.toast.show { opacity: 1; transform: translateX(-50%) translateY(0); }
+</style>
+</head>
+<body data-theme="pastel">
+
+<audio id="pookieBgAudio" loop preload="auto">
+  <source id="pookieAudioSrc" src="pookie-bg.mp3" type="audio/mpeg">
+</audio>
+
+<div class="bg-blobs" aria-hidden="true">
+  <div class="blob blob-1"></div>
+  <div class="blob blob-2"></div>
+</div>
+
+<!-- NAVBAR -->
+<div class="nav-shell">
+  <nav class="navbar" aria-label="Main navigation">
+    <a class="brand" href="index.html">
+      <span class="brand-badge">
+        <img src="BS.jpg" alt="MK" style="width:100%;height:100%;object-fit:cover;" onerror="this.style.display='none';this.parentElement.textContent='MK.';">
+      </span>
+      <span class="brand-name">MAHAVIR KUMAR</span>
+    </a>
+
+    <div class="nav-links" id="navLinks">
+      <a href="index.html#about">About</a>
+      <a href="index.html#skills">Stack</a>
+      <a href="project.html">Projects</a>
+      <a href="games.html" class="active" aria-current="page">
+        <svg class="nav-active-bow" viewBox="0 0 40 28" aria-hidden="true">
+          <g stroke="#5D3A46" stroke-width="2" stroke-linejoin="round" fill="#F8BBD0">
+            <path d="M20 13 C12 3, 2 6, 5 16 C7 20, 14 18, 20 14 Z"/>
+            <path d="M20 13 C28 3, 38 6, 35 16 C33 20, 26 18, 20 14 Z"/>
+            <circle cx="20" cy="13.5" r="3.4" fill="#F08CAE"/>
+          </g>
+        </svg>
+        Games 🎮
+      </a>
+      <a href="index.html#lab">Code Lab</a>
+      <a href="index.html#contact">Contact</a>
+    </div>
+
+    <div class="nav-controls">
+      <button class="nav-btn" id="audioBtn" type="button">
+        <span id="audioIcon">🔊</span><span class="btn-label" id="audioLabel">Audio On</span>
+      </button>
+      <select class="theme-select" id="themeSelect" aria-label="Choose visual theme">
+        <option value="pastel">00 / Pookie 🎀</option>
+        <option value="loki">01 / Loki</option>
+        <option value="anakin">02 / Anakin</option>
+        <option value="butcher">03 / Butcher</option>
+      </select>
+      <button class="menu-toggle" id="menuToggleBtn" type="button" aria-label="Toggle menu">☰</button>
+    </div>
+  </nav>
+</div>
+
+<main class="page-main">
+  <header class="hero-bar">
+    <h1>🎮 MULTIPLAYER GAME BOX</h1>
+    <p>Zero-server WebRTC P2P rooms, AI Bots, Global/Local Chat, synced player profiles, and a built-in uploader to add your own HTML5 games anytime.</p>
+  </header>
+
+  <!-- LOBBY + PROFILE + G/L CHAT -->
+  <section class="hub-grid">
+    <!-- Left: Profile & Room Lobby -->
+    <div class="panel">
+      <div class="panel-title">
+        <span>01 / Player Profile &amp; P2P Room</span>
+        <span class="status-badge" id="roomStatusBadge"><i class="dot-idle"></i> Solo / Bot Mode</span>
+      </div>
+
+      <div class="row-flex" style="margin-bottom:12px;">
+        <select id="avatarSelect" class="input-box" style="flex:0 0 70px; text-align:center;">
+          <option>🦊</option><option>🐱</option><option>👾</option><option>⚡</option><option>🎀</option><option>🐉</option>
+        </select>
+        <input id="playerNameInput" class="input-box" placeholder="Your Nickname" maxlength="16">
+        <span class="status-badge" id="winsBadge">🏆 0 Wins</span>
+      </div>
+
+      <div class="row-flex">
+        <input id="roomCodeInput" class="input-box mono" placeholder="Room Code (e.g. MK42)" maxlength="10" style="text-transform:uppercase;">
+        <button class="btn btn-primary" id="createRoomBtn" type="button">＋ Create Room</button>
+        <button class="btn" id="joinRoomBtn" type="button">Join Room</button>
+        <button class="btn" id="leaveRoomBtn" type="button" style="display:none;">Leave</button>
+      </div>
+
+      <div class="peers-strip" id="peersStrip"></div>
+    </div>
+
+    <!-- Right: Chat Box (G Global / L Local Temporary) -->
+    <div class="panel">
+      <div class="panel-title">
+        <span>02 / Live Chat</span>
+        <div class="chat-tabs">
+          <button class="chat-tab active" id="tabGlobal" type="button" title="Global P2P Channel">G · Global</button>
+          <button class="chat-tab" id="tabLocal" type="button" title="Local Temporary Room Chat">L · Local</button>
+        </div>
+      </div>
+
+      <div class="chat-log" id="chatLog"></div>
+      <div class="row-flex">
+        <input id="chatInput" class="input-box" placeholder="Type a message..." maxlength="180">
+        <button class="btn btn-primary" id="sendChatBtn" type="button">Send</button>
+      </div>
+    </div>
+  </section>
+
+  <!-- GAMES ARCADE GRID -->
+  <section>
+    <div class="games-head">
+      <h2>🕹️ Available Games (<span id="gameCount">0</span>)</h2>
+      <button class="btn btn-primary" id="openStudioTopBtn" type="button">＋ Upload / Add New Game</button>
+    </div>
+    <div class="games-grid" id="gamesGrid"></div>
+  </section>
+</main>
+
+<button class="fab-add" id="fabAddBtn" type="button">＋ Add Game</button>
+
+<!-- PLAY GAME MODAL -->
+<div class="modal-backdrop" id="gameModalBackdrop">
+  <div class="game-modal">
+    <div class="modal-head">
+      <h2 id="modalGameTitle">Game</h2>
+      <div class="row-flex">
+        <span class="status-badge" id="modalModeBadge">vs Bot</span>
+        <button class="btn" id="closeModalBtn" type="button" style="padding:6px 11px;">✕ Close</button>
+      </div>
+    </div>
+    <div class="modal-stage" id="modalStage"></div>
+  </div>
+</div>
+
+<!-- GAME STUDIO DRAWER (UPLOAD NEW GAMES & EXPORT) -->
+<div class="drawer-backdrop" id="drawerBackdrop"></div>
+<aside class="studio-drawer" id="studioDrawer">
+  <div class="row-flex" style="justify-content:space-between; margin-bottom:14px;">
+    <h3 style="margin:0; font-family:'Fredoka',sans-serif; font-size:22px;">🎮 Game Box Studio</h3>
+    <button class="btn" id="closeDrawerBtn" type="button" style="padding:5px 10px;">✕</button>
+  </div>
+  <p style="font-size:12px; color:var(--text-muted); margin-top:0;">
+    Add new HTML5 games here and preview them live. Refreshing resets unsaved changes—click <strong>Download Updated games.html</strong> to upload to GitHub!
+  </p>
+
+  <div class="field">
+    <label>Game Title *</label>
+    <input id="gTitle" placeholder="e.g., Flappy Pookie">
+  </div>
+  <div class="field">
+    <label>Icon Emoji</label>
+    <input id="gIcon" value="🕹️" maxlength="4">
+  </div>
+  <div class="field">
+    <label>Short Description</label>
+    <input id="gDesc" placeholder="What is this game about?">
+  </div>
+  <div class="field">
+    <label>Tags (comma separated)</label>
+    <input id="gTags" value="HTML5, Arcade">
+  </div>
+  <div class="field">
+    <label>Upload .html Game File OR Paste HTML/JS Code *</label>
+    <input type="file" id="gFile" accept=".html,.htm" style="margin-bottom:8px;">
+    <textarea id="gCode" placeholder="<!doctype html><html>...</html>"></textarea>
+  </div>
+
+  <button class="btn btn-primary" id="saveGameBtn" type="button" style="width:100%; margin-bottom:14px;">✓ Add Game to Box</button>
+
+  <div style="border-top:1.5px solid var(--border); padding-top:14px;">
+    <div class="mono" style="font-size:11px; color:var(--accent); margin-bottom:8px;">EXPORT FOR GITHUB PAGES</div>
+    <button class="btn btn-primary" id="downloadGamesHtmlBtn" type="button" style="width:100%;">⬇ Download Updated games.html</button>
+  </div>
+</aside>
+
+<div class="toast" id="toast"></div>
+
+<script type="module">
+import { joinRoom } from 'https://esm.run/trystero/nostr';
+
+const $ = s => document.querySelector(s);
+const APP_ID = 'mahavir-gamebox-v1';
+
+// 1. State (Games ALWAYS load from GitHub-baked window.BAKED_GAMES — no stale local edits on refresh!)
+window.GAMES_LIST = JSON.parse(JSON.stringify(window.BAKED_GAMES || []));
+
+// Player Profile (saved in localStorage so player identity persists across visits)
+const PROFILE_KEY = 'mk_gamebox_profile_v1';
+let profile = { name: 'Player' + Math.floor(100 + Math.random() * 900), avatar: '🦊', wins: 0 };
+try {
+  const saved = JSON.parse(localStorage.getItem(PROFILE_KEY) || 'null');
+  if (saved && saved.name) profile = Object.assign(profile, saved);
+} catch (e) {}
+
+function saveProfile() {
+  try { localStorage.setItem(PROFILE_KEY, JSON.stringify(profile)); } catch (e) {}
+  $('#winsBadge').textContent = `🏆 ${profile.wins} Wins`;
+  if (sendProfile) sendProfile(profile);
+  renderPeers();
+}
+
+$('#playerNameInput').value = profile.name;
+$('#avatarSelect').value = profile.avatar;
+$('#winsBadge').textContent = `🏆 ${profile.wins} Wins`;
+
+$('#playerNameInput').addEventListener('change', e => {
+  profile.name = e.target.value.trim() || 'Player';
+  saveProfile();
+});
+$('#avatarSelect').addEventListener('change', e => {
+  profile.avatar = e.target.value;
+  saveProfile();
+});
+
+// Toast
+let toastTimer;
+function showToast(msg) {
+  const t = $('#toast');
+  t.textContent = msg;
+  t.classList.add('show');
+  clearTimeout(toastTimer);
+  toastTimer = setTimeout(() => t.classList.remove('show'), 2600);
+}
+
+// Theme & Mobile Menu & Audio
+const themeSelect = $('#themeSelect');
+function applyTheme(t) {
+  document.body.dataset.theme = t;
+  themeSelect.value = t;
+  try { localStorage.setItem('mk_project_page_theme', t); } catch (e) {}
+}
+try {
+  const st = localStorage.getItem('mk_project_page_theme');
+  if (st && ['pastel','loki','anakin','butcher'].includes(st)) applyTheme(st);
+} catch (e) {}
+themeSelect.addEventListener('change', e => applyTheme(e.target.value));
+$('#menuToggleBtn').addEventListener('click', () => $('#navLinks').classList.toggle('open'));
+
+let audioOn = true;
+const bgAudio = $('#pookieBgAudio');
+$('#audioBtn').addEventListener('click', () => {
+  audioOn = !audioOn;
+  $('#audioIcon').textContent = audioOn ? '🔊' : '🔇';
+  $('#audioLabel').textContent = audioOn ? 'Audio On' : 'Audio Off';
+  if (audioOn) bgAudio.play().catch(() => {});
+  else bgAudio.pause();
+});
+
+// ============================================================================
+// 2. P2P NETWORKING (TRYSTERO): GLOBAL CHAT + GAME ROOM
+// ============================================================================
+let chatMode = 'G'; // 'G' or 'L'
+const globalMessages = [{ sys: true, text: 'Connected to G (Global) P2P relay. Say hi to anyone online!' }];
+let localMessages = [{ sys: true, text: 'Join or create a room to use L (Local temporary) chat.' }];
+
+function renderChat() {
+  const list = chatMode === 'G' ? globalMessages : localMessages;
+  const log = $('#chatLog');
+  log.innerHTML = list.map(m =>
+    m.sys
+      ? `<div class="chat-msg sys">${m.text}</div>`
+      : `<div class="chat-msg"><span class="who">${m.avatar || '🎮'} ${escapeHtml(m.name)}:</span>${escapeHtml(m.text)}</div>`
+  ).join('');
+  log.scrollTop = log.scrollHeight;
+}
+
+function escapeHtml(s) {
+  return String(s || '').replace(/[&<>"']/g, m => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[m]));
+}
+
+$('#tabGlobal').addEventListener('click', () => {
+  chatMode = 'G';
+  $('#tabGlobal').classList.add('active');
+  $('#tabLocal').classList.remove('active');
+  renderChat();
+});
+$('#tabLocal').addEventListener('click', () => {
+  chatMode = 'L';
+  $('#tabLocal').classList.add('active');
+  $('#tabGlobal').classList.remove('active');
+  renderChat();
+});
+
+// Global P2P Room
+let sendGlobalChat = null;
+try {
+  const globalRoom = joinRoom({ appId: APP_ID }, 'global-chat-lobby');
+  const [sendG, getG] = globalRoom.makeAction('gchat');
+  sendGlobalChat = sendG;
+  getG((data) => {
+    globalMessages.push(data);
+    if (globalMessages.length > 60) globalMessages.shift();
+    if (chatMode === 'G') renderChat();
+  });
+} catch (e) {
+  globalMessages.push({ sys: true, text: 'Offline mode: Global P2P relay unavailable.' });
+}
+renderChat();
+
+// Local Game Room
+let currentRoom = null;
+let currentRoomCode = '';
+let peersMap = {};
+let sendLocalChat = null;
+let sendProfile = null;
+let sendGameMove = null;
+let onGameMoveHandler = null;
+
+function renderPeers() {
+  const chips = [`<span class="peer-chip">${profile.avatar} ${escapeHtml(profile.name)} (You)</span>`];
+  Object.values(peersMap).forEach(p => {
+    chips.push(`<span class="peer-chip">${p.avatar || '🎮'} ${escapeHtml(p.name || 'Friend')} · 🏆${p.wins || 0}</span>`);
+  });
+  if (Object.keys(peersMap).length === 0) {
+    chips.push(`<span class="peer-chip" style="opacity:0.75;">🤖 AI Bot Ready</span>`);
+  }
+  $('#peersStrip').innerHTML = chips.join('');
+}
+renderPeers();
+
+function connectToRoom(code) {
+  if (currentRoom) leaveCurrentRoom();
+  currentRoomCode = code.toUpperCase();
+  $('#roomCodeInput').value = currentRoomCode;
+  peersMap = {};
+  localMessages = [{ sys: true, text: `Joined Local room ${currentRoomCode}. Messages vanish when you leave.` }];
+
+  try {
+    currentRoom = joinRoom({ appId: APP_ID }, 'room-' + currentRoomCode);
+    const [sChat, gChat] = currentRoom.makeAction('lchat');
+    const [sProf, gProf] = currentRoom.makeAction('prof');
+    const [sMove, gMove] = currentRoom.makeAction('move');
+    sendLocalChat = sChat;
+    sendProfile = sProf;
+    sendGameMove = sMove;
+
+    gChat((data) => {
+      localMessages.push(data);
+      if (chatMode === 'L') renderChat();
+    });
+    gProf((data, peerId) => {
+      peersMap[peerId] = data;
+      renderPeers();
+    });
+    gMove((data, peerId) => {
+      if (onGameMoveHandler) onGameMoveHandler(data, peerId);
+    });
+
+    currentRoom.onPeerJoin(peerId => {
+      peersMap[peerId] = { name: 'Player', avatar: '🎮', wins: 0 };
+      sendProfile(profile, peerId);
+      localMessages.push({ sys: true, text: 'A friend joined the room!' });
+      if (chatMode === 'L') renderChat();
+      renderPeers();
+      showToast('Friend connected to room ' + currentRoomCode + '!');
+    });
+    currentRoom.onPeerLeave(peerId => {
+      delete peersMap[peerId];
+      localMessages.push({ sys: true, text: 'A player left the room.' });
+      if (chatMode === 'L') renderChat();
+      renderPeers();
+    });
+
+    $('#roomStatusBadge').innerHTML = `<i class="dot-live"></i> Room: ${currentRoomCode}`;
+    $('#leaveRoomBtn').style.display = 'inline-flex';
+    renderChat();
+    renderPeers();
+    showToast(`Room ${currentRoomCode} live! Share this code with a friend.`);
+  } catch (e) {
+    showToast('Could not connect to WebRTC relay. Playing in Bot Mode.');
+  }
+}
+
+function leaveCurrentRoom() {
+  if (currentRoom) {
+    try { currentRoom.leave(); } catch (e) {}
+  }
+  currentRoom = null;
+  currentRoomCode = '';
+  peersMap = {};
+  sendLocalChat = sendProfile = sendGameMove = null;
+  localMessages = [{ sys: true, text: 'Left room. Local temporary chat cleared.' }];
+  $('#roomStatusBadge').innerHTML = `<i class="dot-idle"></i> Solo / Bot Mode`;
+  $('#leaveRoomBtn').style.display = 'none';
+  renderChat();
+  renderPeers();
+}
+
+$('#createRoomBtn').addEventListener('click', () => {
+  const code = 'MK' + Math.floor(10 + Math.random() * 89);
+  connectToRoom(code);
+});
+$('#joinRoomBtn').addEventListener('click', () => {
+  const code = $('#roomCodeInput').value.trim().toUpperCase();
+  if (!code) return showToast('Enter a room code first.');
+  connectToRoom(code);
+});
+$('#leaveRoomBtn').addEventListener('click', leaveCurrentRoom);
+
+function sendChat() {
+  const text = $('#chatInput').value.trim();
+  if (!text) return;
+  const msg = { name: profile.name, avatar: profile.avatar, text };
+  if (chatMode === 'G') {
+    globalMessages.push(msg);
+    if (sendGlobalChat) sendGlobalChat(msg);
+  } else {
+    if (!currentRoom) return showToast('Join or create a room for Local chat!');
+    localMessages.push(msg);
+    if (sendLocalChat) sendLocalChat(msg);
+  }
+  $('#chatInput').value = '';
+  renderChat();
+}
+$('#sendChatBtn').addEventListener('click', sendChat);
+$('#chatInput').addEventListener('keydown', e => { if (e.key === 'Enter') sendChat(); });
+
+// ============================================================================
+// 3. GAMES GRID & PLAYABLE MINI-GAMES (TTT + REACTION + CUSTOM HTML)
+// ============================================================================
+function renderGamesGrid() {
+  $('#gameCount').textContent = window.GAMES_LIST.length;
+  $('#gamesGrid').innerHTML = window.GAMES_LIST.map((g, i) => `
+    <article class="game-card">
+      <div class="game-icon">${escapeHtml(g.icon || '🎮')}</div>
+      <h3>${escapeHtml(g.title)}</h3>
+      <p>${escapeHtml(g.desc)}</p>
+      <div class="tags">${(g.tags || []).map(t => `<span class="tag">${escapeHtml(t)}</span>`).join('')}</div>
+      <button class="btn btn-primary" data-play-idx="${i}" type="button" style="margin-top:6px;">▶ Play Now</button>
+    </article>
+  `).join('');
+
+  document.querySelectorAll('[data-play-idx]').forEach(btn => {
+    btn.addEventListener('click', () => launchGame(Number(btn.dataset.playIdx)));
+  });
+}
+
+function launchGame(idx) {
+  const g = window.GAMES_LIST[idx];
+  if (!g) return;
+  onGameMoveHandler = null;
+  $('#modalGameTitle').textContent = `${g.icon || '🎮'} ${g.title}`;
+  const hasPeers = Object.keys(peersMap).length > 0;
+  $('#modalModeBadge').textContent = g.type === 'html' ? 'Custom HTML5' : (hasPeers ? `P2P Room ${currentRoomCode}` : 'vs AI Bot');
+  $('#gameModalBackdrop').classList.add('open');
+
+  if (g.type === 'builtin' && g.builtinKey === 'ttt') mountTicTacToe(hasPeers);
+  else if (g.type === 'builtin' && g.builtinKey === 'reaction') mountReactionDuel(hasPeers);
+  else mountCustomHtmlGame(g.code);
+}
+
+$('#closeModalBtn').addEventListener('click', () => {
+  onGameMoveHandler = null;
+  $('#modalStage').innerHTML = '';
+  $('#gameModalBackdrop').classList.remove('open');
+});
+
+// Built-in Game 1: Tic-Tac-Toe Blitz (P2P or Smart Bot)
+function mountTicTacToe(isP2P) {
+  let board = Array(9).fill('');
+  let turn = 'X';
+  let over = false;
+  const stage = $('#modalStage');
+
+  function checkWinner(b) {
+    const lines = [[0,1,2],[3,4,5],[6,7,8],[0,3,6],[1,4,7],[2,5,8],[0,4,8],[2,4,6]];
+    for (const [a,c,d] of lines) if (b[a] && b[a] === b[c] && b[a] === b[d]) return b[a];
+    return b.every(Boolean) ? 'DRAW' : null;
+  }
+
+  function botMove() {
+    if (over) return;
+    const empty = board.map((v, i) => v ? -1 : i).filter(i => i >= 0);
+    if (!empty.length) return;
+    // Try win or block, else center/random
+    let pick = empty.find(i => { board[i] = 'O'; const w = checkWinner(board) === 'O'; board[i] = ''; return w; });
+    if (pick === undefined) pick = empty.find(i => { board[i] = 'X'; const w = checkWinner(board) === 'X'; board[i] = ''; return w; });
+    if (pick === undefined && board[4] === '') pick = 4;
+    if (pick === undefined) pick = empty[Math.floor(Math.random() * empty.length)];
+    board[pick] = 'O';
+    turn = 'X';
+    draw();
+  }
+
+  function draw() {
+    const w = checkWinner(board);
+    if (w && !over) {
+      over = true;
+      if (w === 'X') { profile.wins++; saveProfile(); }
+    }
+    const statusText = w === 'DRAW' ? "It's a Draw!" : w ? `Winner: ${w}!` : `Turn: ${turn}`;
+    stage.innerHTML = `
+      <div class="mono" style="font-size:14px; font-weight:700;">${statusText}</div>
+      <div class="ttt-board">
+        ${board.map((v, i) => `<button class="ttt-cell" data-cell="${i}" ${v || over ? 'disabled' : ''}>${v}</button>`).join('')}
+      </div>
+      <button class="btn" id="tttResetBtn" type="button">↻ Rematch</button>
+    `;
+    stage.querySelectorAll('[data-cell]').forEach(btn => {
+      btn.addEventListener('click', () => {
+        const i = Number(btn.dataset.cell);
+        if (board[i] || over) return;
+        board[i] = turn;
+        const nextTurn = turn === 'X' ? 'O' : 'X';
+        turn = nextTurn;
+        if (isP2P && sendGameMove) sendGameMove({ game: 'ttt', board, turn });
+        draw();
+        if (!isP2P && !over && turn === 'O') setTimeout(botMove, 360);
+      });
+    });
+    $('#tttResetBtn').addEventListener('click', () => {
+      board = Array(9).fill(''); turn = 'X'; over = false;
+      if (isP2P && sendGameMove) sendGameMove({ game: 'ttt', board, turn });
+      draw();
+    });
+  }
+
+  onGameMoveHandler = (data) => {
+    if (data.game === 'ttt') {
+      board = data.board; turn = data.turn; over = !!checkWinner(board);
+      draw();
+    }
+  };
+  draw();
+}
+
+// Built-in Game 2: Neon Reaction Duel (P2P or Bot)
+function mountReactionDuel(isP2P) {
+  const stage = $('#modalStage');
+  let state = 'idle', startTs = 0, timer = null, peerScore = null;
+
+  stage.innerHTML = `
+    <div class="mono" id="reactStatus">Click the pad to start a round!</div>
+    <div class="react-pad react-idle" id="reactPad">⚡ START DUEL</div>
+    <div class="mono" id="reactLog" style="font-size:12px; color:var(--text-muted);"></div>
+  `;
+  const pad = $('#reactPad'), st = $('#reactStatus'), log = $('#reactLog');
+
+  function startRound(broadcast = true) {
+    clearTimeout(timer);
+    state = 'wait'; peerScore = null;
+    pad.className = 'react-pad react-wait';
+    pad.textContent = 'WAIT FOR GREEN...';
+    st.textContent = 'Hold steady...';
+    const delay = 1500 + Math.floor(Math.random() * 2200);
+    if (broadcast && isP2P && sendGameMove) sendGameMove({ game: 'react', type: 'start', delay });
+    timer = setTimeout(() => {
+      state = 'go';
+      startTs = performance.now();
+      pad.className = 'react-pad react-go';
+      pad.textContent = 'CLICK NOW!!';
+    }, delay);
+  }
+
+  pad.addEventListener('click', () => {
+    if (state === 'idle') return startRound(true);
+    if (state === 'wait') {
+      clearTimeout(timer); state = 'idle';
+      pad.className = 'react-pad react-idle'; pad.textContent = 'TOO EARLY! Retry';
+      st.textContent = 'False start!'; return;
+    }
+    if (state === 'go') {
+      const ms = Math.round(performance.now() - startTs);
+      state = 'idle';
+      pad.className = 'react-pad react-idle';
+      pad.textContent = `${ms} ms · Play Again`;
+      if (isP2P && sendGameMove) {
+        sendGameMove({ game: 'react', type: 'score', ms, name: profile.name });
+        st.textContent = `You scored ${ms} ms!`;
+      } else {
+        const botMs = 220 + Math.floor(Math.random() * 190);
+        const won = ms < botMs;
+        if (won) { profile.wins++; saveProfile(); }
+        st.textContent = won ? `🏆 You beat Reflex Bot (${ms}ms vs ${botMs}ms)!` : `🤖 Reflex Bot won (${botMs}ms vs ${ms}ms)`;
+      }
+    }
+  });
+
+  onGameMoveHandler = (data) => {
+    if (data.game !== 'react') return;
+    if (data.type === 'start') startRound(false);
+    if (data.type === 'score') {
+      log.textContent = `${data.name} reacted in ${data.ms} ms!`;
+    }
+  };
+}
+
+// Custom HTML5 Game Modal
+function mountCustomHtmlGame(codeStr) {
+  $('#modalStage').innerHTML = `<iframe class="custom-game-frame" sandbox="allow-scripts" srcdoc=""></iframe>`;
+  $('#modalStage iframe').srcdoc = codeStr || '<body style="color:#fff;font-family:sans-serif;padding:20px">No game HTML provided.</body>';
+}
+
+// ============================================================================
+// 4. GAME STUDIO DRAWER (+ UPLOAD NEW GAMES & SINGLE-FILE EXPORT)
+// ============================================================================
+const drawer = $('#studioDrawer'), dBack = $('#drawerBackdrop');
+function openDrawer() { drawer.classList.add('open'); dBack.classList.add('open'); }
+function closeDrawer() { drawer.classList.remove('open'); dBack.classList.remove('open'); }
+
+$('#fabAddBtn').addEventListener('click', openDrawer);
+$('#openStudioTopBtn').addEventListener('click', openDrawer);
+$('#closeDrawerBtn').addEventListener('click', closeDrawer);
+dBack.addEventListener('click', closeDrawer);
+
+$('#gFile').addEventListener('change', e => {
+  const f = e.target.files && e.target.files[0];
+  if (!f) return;
+  const r = new FileReader();
+  r.onload = () => {
+    $('#gCode').value = r.result;
+    if (!$('#gTitle').value.trim()) $('#gTitle').value = f.name.replace(/\.html?$/i, '');
+    showToast('Loaded ' + f.name);
+  };
+  r.readAsText(f);
+});
+
+$('#saveGameBtn').addEventListener('click', () => {
+  const title = $('#gTitle').value.trim();
+  const code = $('#gCode').value.trim();
+  if (!title || !code) return showToast('Enter both a Game Title and HTML code!');
+  window.GAMES_LIST.push({
+    id: 'custom-' + Date.now(),
+    type: 'html',
+    title,
+    icon: $('#gIcon').value.trim() || '🕹️',
+    desc: $('#gDesc').value.trim() || 'Custom HTML5 game.',
+    tags: $('#gTags').value.split(',').map(s => s.trim()).filter(Boolean),
+    code
+  });
+  renderGamesGrid();
+  $('#gTitle').value = ''; $('#gDesc').value = ''; $('#gCode').value = '';
+  closeDrawer();
+  showToast('Added! Click "Download Updated games.html" to publish to GitHub.');
+});
+
+$('#downloadGamesHtmlBtn').addEventListener('click', () => {
+  const clone = document.documentElement.cloneNode(true);
+  clone.querySelector('#studioDrawer')?.classList.remove('open');
+  clone.querySelector('#drawerBackdrop')?.classList.remove('open');
+  clone.querySelector('#gameModalBackdrop')?.classList.remove('open');
+  clone.querySelector('#toast')?.classList.remove('show');
+  clone.querySelector('#gamesGrid').innerHTML = '';
+
+  const baked = clone.querySelector('#bakedGamesData');
+  const safeJson = JSON.stringify(window.GAMES_LIST, null, 2).replace(/<\/script>/gi, '<\\/script>');
+  baked.textContent = `\nwindow.BAKED_GAMES = ${safeJson};\nwindow.BAKED_POOKIE_AUDIO = "pookie-bg.mp3";\n`;
+
+  const blob = new Blob(['<!doctype html>\n' + clone.outerHTML], { type: 'text/html;charset=utf-8' });
+  const url = URL.createObjectURL(blob);
+  const a = document.createElement('a');
+  a.href = url; a.download = 'games.html';
+  document.body.appendChild(a); a.click(); a.remove();
+  URL.revokeObjectURL(url);
+  showToast('✓ Downloaded standalone games.html!');
+});
+
+renderGamesGrid();
+</script>
+</body>
+</html>
